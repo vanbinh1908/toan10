@@ -6,6 +6,7 @@ import apiApp from './src/server/app.ts';
 
 export default defineConfig(() => {
   return {
+    base:'/toan10/',
     plugins: [
       react(),
       tailwindcss(),
