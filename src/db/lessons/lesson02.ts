@@ -1,0 +1,238 @@
+import { GeneratedQuestion, mcq, tf, sa } from './helpers.ts';
+import { lesson02ExtraQuestions } from './extra/lesson02Extra';
+
+export function lesson02Questions(): GeneratedQuestion[] {
+  const L = 2;
+  let k = 0;
+
+  const part1: GeneratedQuestion[] = [
+    mcq(L, k++, 'Cho tập hợp $A = \\{x \\in \\mathbb{N} \\mid x < 5\\}$. Cách viết liệt kê phần tử nào đúng?', '$A = \\{0; 1; 2; 3; 4\\}$', ['$A = \\{1; 2; 3; 4\\}$', '$A = \\{0; 1; 2; 3; 4; 5\\}$', '$A = \\{1; 2; 3; 4; 5\\}$'], 'Tập số tự nhiên $\\mathbb{N}$ bắt đầu từ $0$ và $x < 5$ không lấy $5$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Tập hợp $B = \\{x \\in \\mathbb{Z} \\mid -2 \\le x < 3\\}$ có bao nhiêu phần tử?', '$5$', ['$4$', '$6$', '$3$'], 'Các phần tử là $-2, -1, 0, 1, 2$, gồm $5$ phần tử.', 'NHAN_BIET'),
+    mcq(L, k++, 'Tìm tập hợp $C = \\{x \\in \\mathbb{R} \\mid (x^2 - 4)(x + 1) = 0\\}$ viết dưới dạng liệt kê.', '$\\{-2; -1; 2\\}$', ['$\\{-1; 2\\}$', '$\\{-2; 2\\}$', '$\\{-2; 1; 2\\}$'], 'Phương trình có ba nghiệm $x = -2, x = 2, x = -1$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Chỉ ra tính chất đặc trưng của tập hợp $M = \\{2; 4; 6; 8; 10\\}$.', '$M = \\{2k \\mid k \\in \\mathbb{N}^*,\\; k \\le 5\\}$', ['$M = \\{2k \\mid k \\in \\mathbb{N},\\; k \\le 5\\}$', '$M = \\{k \\in \\mathbb{N} \\mid 2 \\le k \\le 10\\}$', '$M = \\{2k + 1 \\mid k \\in \\mathbb{N},\\; k < 5\\}$'], 'Với $k \\in \\{1, 2, 3, 4, 5\\}$ thì $2k$ nhận đúng $5$ giá trị $2, 4, 6, 8, 10$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Tập hợp nào sau đây là tập rỗng $\\emptyset$?', '$\\{x \\in \\mathbb{Q} \\mid x^2 - 3 = 0\\}$', ['$\\{x \\in \\mathbb{R} \\mid x^2 - 3 = 0\\}$', '$\\{x \\in \\mathbb{N} \\mid 2x = 0\\}$', '$\\{x \\in \\mathbb{Z} \\mid |x| < 1\\}$'], 'Vì $\\pm\\sqrt{3}$ là số vô tỉ nên không thuộc $\\mathbb{Q}$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Từ $3$ phần tử của tập $X = \\{a; b; c\\}$, lập được tất cả bao nhiêu tập hợp con có kích thước bằng $2$?', '$3$', ['$2$', '$6$', '$8$'], 'Các tập con có $2$ phần tử là $\\{a;b\\}, \\{a;c\\}, \\{b;c\\}$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Một tập hợp $Y$ có $4$ phần tử thì có tất cả bao nhiêu tập con (kể cả $\\emptyset$ và $Y$)?', '$16$', ['$8$', '$15$', '$12$'], 'Số tập con của tập $n$ phần tử là $2^n = 2^4 = 16$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Trong các tập hợp số sau, quan hệ bao hàm nào ĐÚNG?', '$\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}$', ['$\\mathbb{Z} \\subset \\mathbb{N} \\subset \\mathbb{Q} \\subset \\mathbb{R}$', '$\\mathbb{N} \\subset \\mathbb{Q} \\subset \\mathbb{Z} \\subset \\mathbb{R}$', '$\\mathbb{R} \\subset \\mathbb{Q} \\subset \\mathbb{Z} \\subset \\mathbb{N}$'], 'Mỗi số tự nhiên là số nguyên, mỗi số nguyên là số hữu tỉ và mọi số hữu tỉ là số thực.', 'NHAN_BIET'),
+    mcq(L, k++, 'Lấy phần giao $A \\cap B$ của hai tập hợp $A = \\{1; 3; 5; 7\\}$ và $B = \\{2; 3; 5; 8\\}$, ta thu được:', '$\\{3; 5\\}$', ['$\\{1; 2; 3; 5; 7; 8\\}$', '$\\{1; 7\\}$', '$\\{2; 8\\}$'], 'Giao $A \\cap B$ gồm các phần tử chung của $A$ và $B$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Hợp của hai tập số nguyên $E = \\{-1; 0; 2\\}$ và $F = \\{0; 2; 4; 6\\}$ là tập hợp:', '$\\{-1; 0; 2; 4; 6\\}$', ['$\\{0; 2\\}$', '$\\{-1\\}$', '$\\{4; 6\\}$'], 'Hợp $E \\cup F$ lấy tất cả phần tử thuộc ít nhất một trong hai tập.', 'NHAN_BIET'),
+    mcq(L, k++, 'Cho $A = \\{1; 2; 4; 6; 9\\}$ và $B = \\{2; 4; 5; 8\\}$. Hiệu $A \\setminus B$ bằng:', '$\\{1; 6; 9\\}$', ['$\\{5; 8\\}$', '$\\{2; 4\\}$', '$\\{1; 5; 6; 8; 9\\}$'], '$A \\setminus B$ gồm các phần tử thuộc $A$ nhưng không thuộc $B$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Biết $X = \\{1; 2; 3; 4; 5\\}$ và $Y = \\{2; 4\\}$. Phần bù $C_X Y$ là:', '$\\{1; 3; 5\\}$', ['$\\{2; 4\\}$', '$\\{1; 2; 3; 4; 5\\}$', '$\\emptyset$'], 'Vì $Y \\subset X$ nên $C_X Y = X \\setminus Y = \\{1; 3; 5\\}$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Viết tập hợp $M = \\{x \\in \\mathbb{R} \\mid -3 < x \\le 4\\}$ bằng kí hiệu khoảng, đoạn.', '$(-3; 4]$', ['$[-3; 4)$', '$(-3; 4)$', '$[-3; 4]$'], 'Dấu $<$ ứng với ngoặc tròn $($, dấu $\\le$ ứng với ngoặc vuông $]$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Tập hợp các số thực thỏa mãn $x \\ge 2$ được viết là:', '$[2; +\\infty)$', ['$(2; +\\infty)$', '$(-\\infty; 2]$', '$(-\\infty; 2)$'], 'Kí hiệu $x \\ge 2$ biểu diễn nửa khoảng $[2; +\\infty)$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Xác định giao của hai tập hợp số thực $A = (-2; 5]$ và $B = [1; 8)$.', '$[1; 5]$', ['$(-2; 8)$', '$(1; 5)$', '$(-2; 1)$'], 'Lấy phần chung từ $1$ (đóng) đến $5$ (đóng) ta được $[1; 5]$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Trên trục số thực, hợp hai khoảng mở $(-\\infty; 3)$ và $(1; +\\infty)$ bằng:', '$\\mathbb{R}$', ['$(1; 3)$', '$(-\\infty; 1]$', '$[3; +\\infty)$'], 'Hai khoảng giao nhau và phủ kín toàn bộ trục số thực $\\mathbb{R}$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Cho $A = [-4; 6]$ và $B = (2; 9]$. Hiệu $A \\setminus B$ là tập nào?', '$[-4; 2]$', ['$[-4; 2)$', '$(6; 9]$', '$(2; 6]$'], 'Bỏ khỏi $[-4; 6]$ những số $> 2$, còn lại từ $-4$ đến $2$ (lấy cả $2$ vì $2 \\notin B$).', 'THONG_HIEU'),
+    mcq(L, k++, 'Tìm phần bù của tập $A = (-\\infty; -1) \\cup [4; +\\infty)$ trong $\\mathbb{R}$.', '$[-1; 4)$', ['$(-1; 4]$', '$(-1; 4)$', '$[-1; 4]$'], '$\\mathbb{R} \\setminus A$ lấy từ $-1$ (vì $-1 \\notin A$) đến sát $4$ (vì $4 \\in A$).', 'THONG_HIEU'),
+    mcq(L, k++, 'Kí hiệu $\\mathbb{R} \\setminus (0; +\\infty)$ bằng tập nào dưới đây?', '$(-\\infty; 0]$', ['$(-\\infty; 0)$', '$[0; +\\infty)$', '$\\{0\\}$'], 'Các số thực không dương gồm các số âm và số $0$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Cho hai tập hợp $P = \\{1; 2; m\\}$ và $Q = \\{2; 1; 5\\}$. Tìm $m$ để $P = Q$.', '$m = 5$', ['$m = 1$', '$m = 2$', '$m = 3$'], 'Hai tập bằng nhau khi có cùng các phần tử.', 'NHAN_BIET'),
+    mcq(L, k++, 'Nếu $A \\cap B = A$ thì khẳng định nào luôn đúng về quan hệ giữa $A$ và $B$?', '$A \\subset B$', ['$B \\subset A$', '$A = B$', '$A = \\emptyset$'], 'Phần chung của $A$ và $B$ bằng chính $A$ khi và chỉ khi mọi phần tử của $A$ đều thuộc $B$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Điều kiện tương đương của đẳng thức tập hợp $A \\cup B = B$ là:', '$A \\subset B$', ['$B \\subset A$', '$A \\cap B = \\emptyset$', '$A \\setminus B = B$'], '$A \\cup B = B \\Leftrightarrow A \\subset B$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Trong một lớp học có $40$ học sinh, biết $25$ em thích Toán, $20$ em thích Lí và $10$ em thích cả hai môn. Hỏi có bao nhiêu em thích ít nhất một trong hai môn Toán hoặc Lí?', '$35$', ['$45$', '$30$', '$25$'], '$n(T \\cup L) = n(T) + n(L) - n(T \\cap L) = 25 + 20 - 10 = 35$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Một đội tuyển có $30$ học sinh, trong đó $18$ em biết bơi, $14$ em biết đánh cầu lông và $6$ em biết cả hai môn. Hỏi có bao nhiêu em KHÔNG biết môn nào trong hai môn này?', '$4$', ['$6$', '$2$', '$8$'], 'Số em biết ít nhất một môn: $18 + 14 - 6 = 26$. Số em không biết môn nào: $30 - 26 = 4$.', 'VAN_DUNG'),
+    mcq(L, k++, 'Cho tập $A = \\{x \\in \\mathbb{Z} \\mid x^2 < 7\\}$. Số tập con có $1$ phần tử của $A$ là:', '$5$', ['$3$', '$4$', '$6$'], '$A = \\{-2; -1; 0; 1; 2\\}$ có $5$ phần tử nên có $5$ tập con $1$ phần tử.', 'NHAN_BIET'),
+    mcq(L, k++, 'Xác định phần giao của tập $A = \\{x \\in \\mathbb{R} \\mid |x| \\le 3\\}$ với nửa khoảng $B = (1; 5]$.', '$(1; 3]$', ['$[-3; 5]$', '$[1; 3]$', '$(1; 3)$'], '$A = [-3; 3]$, giao với $(1; 5]$ được $(1; 3]$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Với giá trị nào của tham số $m$ thì tập hợp $A = [m; m + 3]$ là tập con của $B = [1; 7]$?', '$1 \\le m \\le 4$', ['$1 < m < 4$', '$m \\ge 1$', '$m \\le 4$'], '$[m; m + 3] \\subset [1; 7] \\Leftrightarrow \\begin{cases} m \\ge 1 \\\\ m + 3 \\le 7 \\end{cases} \\Leftrightarrow 1 \\le m \\le 4$.', 'VAN_DUNG'),
+    mcq(L, k++, 'Tìm điều kiện của $a$ để hai khoảng $(a; a + 2)$ và $(3; 6)$ có giao khác rỗng.', '$1 < a < 6$', ['$1 \\le a \\le 6$', '$3 < a < 6$', '$a > 1$'], 'Hai khoảng giao rỗng khi $a + 2 \\le 3$ hoặc $a \\ge 6$, tức $a \\le 1$ hoặc $a \\ge 6$. Vậy giao khác rỗng khi $1 < a < 6$.', 'VAN_DUNG'),
+    mcq(L, k++, 'Biết tập $M$ thỏa mãn $\\{1; 2\\} \\subset M \\subset \\{1; 2; 3; 4\\}$. Có tất cả bao nhiêu tập $M$ như vậy?', '$4$', ['$2$', '$3$', '$6$'], '$M$ bắt buộc chứa $1, 2$ và có thể chọn thêm tập con của $\\{3; 4\\}$, nên có $2^2 = 4$ tập.', 'VAN_DUNG'),
+    mcq(L, k++, 'Cho $A = \\{n \\in \\mathbb{N} \\mid n \\text{ là ước của } 12\\}$ và $B = \\{n \\in \\mathbb{N} \\mid n \\text{ là ước của } 18\\}$. Tập $A \\cap B$ gồm các phần tử nào?', '$\\{1; 2; 3; 6\\}$', ['$\\{1; 2; 3; 4; 6\\}$', '$\\{1; 2; 6\\}$', '$\\{6\\}$'], 'Giao hai tập ước là tập các ước chung của $12$ và $18$, tức ước của $6$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Trong các đẳng thức tập hợp sau, đẳng thức nào luôn ĐÚNG với mọi tập $A, B$?', '$(A \\setminus B) \\cup (A \\cap B) = A$', ['$(A \\setminus B) \\cap B = A$', '$A \\setminus B = B \\setminus A$', '$(A \\cup B) \\setminus B = A$'], 'Mọi phần tử của $A$ hoặc không thuộc $B$ (nằm trong $A\\setminus B$) hoặc thuộc $B$ (nằm trong $A\\cap B$).', 'VAN_DUNG'),
+    mcq(L, k++, 'Xác định tập hợp các số thực $x$ thỏa mãn đồng thời $x > -2$ và $x \\notin [1; +\\infty)$.', '$(-2; 1)$', ['$(-2; 1]$', '$[-2; 1)$', '$(1; +\\infty)$'], '$x > -2$ kết hợp $x < 1$ tạo thành khoảng $(-2; 1)$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Với $A = (-\\infty; 0]$, $B = [-2; 4)$ và $C = (1; 6]$, kết quả của phép toán $(A \\cup B) \\cap C$ là:', '$(1; 4)$', ['$(1; 6]$', '$[-2; 6]$', '$(0; 4)$'], '$A \\cup B = (-\\infty; 4)$; giao với $(1; 6]$ cho $(1; 4)$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Cho tập $S = \\{x \\in \\mathbb{R} \\mid x^2 - 4x + 3 \\le 0\\}$. Giao của $S$ với tập số tự nhiên $\\mathbb{N}$ là:', '$\\{1; 2; 3\\}$', ['$[1; 3]$', '$\\{0; 1; 2; 3\\}$', '$\\{2\\}$'], '$S = [1; 3]$, các số tự nhiên trong $[1; 3]$ là $1, 2, 3$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Phân biệt kí hiệu $\\in$ và $\\subset$: cách viết nào dưới đây đúng với $A = \\{1; 2; 3\\}$?', '$\\{1; 2\\} \\subset A$', ['$\\{1; 2\\} \\in A$', '$1 \\subset A$', '$\\emptyset \\in A$'], 'Quan hệ giữa tập hợp và tập hợp dùng $\\subset$, giữa phần tử và tập hợp dùng $\\in$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Tập hợp $K = \\{x \\in \\mathbb{R} \\mid x^2 + 1 \\le 0\\}$ có bao nhiêu tập con?', '$1$', ['$0$', '$2$', 'Vô số'], 'Vì $x^2 + 1 > 0$ mọi $x \\in \\mathbb{R}$ nên $K = \\emptyset$. Tập rỗng chỉ có $2^0 = 1$ tập con là chính nó.', 'THONG_HIEU'),
+    mcq(L, k++, 'Cho đoạn $I = [a; a + 4]$. Độ dài của đoạn $I$ bằng bao nhiêu?', '$4$', ['$a + 4$', '$2a + 4$', '$2$'], 'Độ dài đoạn $[u; v]$ là $v - u = (a + 4) - a = 4$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Hai khoảng $(m - 1; m + 5)$ và $(-2; 6)$ bằng nhau khi giá trị $m$ bằng:', 'Không tồn tại $m$', ['$m = 1$', '$m = -1$', '$m = 0$'], 'Độ dài khoảng thứ nhất là $6$, khoảng thứ hai là $8$ nên không thể bằng nhau.', 'THONG_HIEU'),
+    mcq(L, k++, 'Hai tập hợp $A = [-1; 4)$ và $B = [m; m + 2]$ rời nhau (tức $A \\cap B = \\emptyset$) khi tham số $m$ thỏa:', '$m < -3$ hoặc $m \\ge 4$', ['$m \\le -3$ hoặc $m \\ge 4$', '$m < -3$ hoặc $m > 4$', '$-3 < m < 4$'], 'B nằm hẳn bên trái $-1$ khi $m + 2 < -1 \\Leftrightarrow m < -3$, hoặc bên phải khi $m \\ge 4$ (vì $4 \\notin A$).', 'VAN_DUNG_CAO'),
+    mcq(L, k++, 'Trong một hội nghị có $50$ đại biểu: $32$ người nói được tiếng Anh, $28$ người nói được tiếng Pháp và ai cũng nói được ít nhất một trong hai thứ tiếng. Số đại biểu nói được cả hai thứ tiếng là:', '$10$', ['$8$', '$12$', '$6$'], '$n(A \\cap P) = 32 + 28 - 50 = 10$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Nếu $A \\setminus B = \\emptyset$ thì nhận xét nào sau đây đúng?', '$A \\subset B$', ['$B \\subset A$', '$A = \\emptyset$', '$A \\cap B = \\emptyset$'], 'Không có phần tử nào thuộc $A$ mà không thuộc $B$, tức mọi phần tử của $A$ đều thuộc $B$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Xét tập các số tự nhiên lẻ $E = \\{x \\in \\mathbb{N} \\mid x \\text{ lẻ},\\; x < 10\\}$ và $F = \\{3; 5; 9\\}$. Phép trừ tập hợp $E \\setminus F$ cho kết quả:', '$\\{1; 7\\}$', ['$\\{1; 3; 7\\}$', '$\\{3; 5; 9\\}$', '$\\{1; 7; 9\\}$'], '$E = \\{1; 3; 5; 7; 9\\}$, bỏ đi $3, 5, 9$ còn $\\{1; 7\\}$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Tìm tập hợp các giá trị nguyên của $x$ thuộc $(-\\frac{5}{2}; \\frac{7}{2}]$.', '$\\{-2; -1; 0; 1; 2; 3\\}$', ['$\\{-3; -2; -1; 0; 1; 2; 3\\}$', '$\\{-2; -1; 0; 1; 2; 3; 4\\}$', '$\\{-1; 0; 1; 2; 3\\}$'], '$-2{,}5 < x \\le 3{,}5$ với $x \\in \\mathbb{Z}$ cho $\\{-2; -1; 0; 1; 2; 3\\}$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Cho $A = (-\\infty; 2m - 1]$ và $B = (3; +\\infty)$. Điều kiện để $A \\cup B = \\mathbb{R}$ là:', '$m \\ge 2$', ['$m > 2$', '$m \\le 2$', '$m < 2$'], 'Để hợp phủ toàn $\\mathbb{R}$ cần $2m - 1 \\ge 3 \\Leftrightarrow m \\ge 2$ (vì $3 \\notin B$).', 'VAN_DUNG'),
+    mcq(L, k++, 'Tìm tất cả các tập hợp $X$ có đúng $3$ phần tử sao cho $\\{1; 2\\} \\subset X \\subset \\{1; 2; 3; 4; 5\\}$. Có bao nhiêu tập $X$?', '$3$', ['$4$', '$6$', '$8$'], 'Ngoài $1, 2$ cần chọn thêm đúng $1$ phần tử từ $\\{3; 4; 5\\}$, nên có $3$ tập.', 'THONG_HIEU'),
+    mcq(L, k++, 'Hãy xác định số lượng phần tử thuộc tập hợp $H = \\{x \\in \\mathbb{R} \\mid |x - 1| = 2\\}$.', '$2$', ['$1$', '$0$', '$3$'], '$x - 1 = 2 \\Rightarrow x = 3$; $x - 1 = -2 \\Rightarrow x = -1$. Có $2$ phần tử.', 'NHAN_BIET'),
+    mcq(L, k++, 'Cho $A = [0; 4]$ và $B = [2; 6]$. Phần bù của $A \\cap B$ trong $A \\cup B$ là:', '$[0; 2) \\cup (4; 6]$', ['$[0; 2] \\cup [4; 6]$', '$(2; 4)$', '$[0; 6]$'], '$A \\cup B = [0; 6]$, $A \\cap B = [2; 4]$. Lấy $[0; 6] \\setminus [2; 4] = [0; 2) \\cup (4; 6]$.', 'VAN_DUNG'),
+    mcq(L, k++, 'Kí hiệu $\\mathbb{Z} \\cap (-3; 2)$ biểu diễn tập hợp nào?', '$\\{-2; -1; 0; 1\\}$', ['$\\{-3; -2; -1; 0; 1; 2\\}$', '$\\{-2; -1; 0; 1; 2\\}$', '$\\{0; 1\\}$'], 'Các số nguyên nằm giữa $-3$ và $2$ (không lấy hai đầu mút).', 'NHAN_BIET'),
+    mcq(L, k++, 'Cho tập $A$ gồm các số nguyên tố nhỏ hơn $12$ và $B$ gồm các ước nguyên dương của $30$. Giao $A \\cap B$ là:', '$\\{2; 3; 5\\}$', ['$\\{2; 3; 5; 7; 11\\}$', '$\\{1; 2; 3; 5\\}$', '$\\{2; 3\\}$'], '$A = \\{2; 3; 5; 7; 11\\}$, các ước nguyên tố của $30$ là $2, 3, 5$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Trong mặt phẳng, gọi $A$ là tập các hình chữ nhật, $B$ là tập các hình thoi. Tập $A \\cap B$ là tập các hình nào?', 'Tập hợp các hình vuông.', ['Tập hợp các hình bình hành.', 'Tập hợp các hình thang cân.', 'Tập rỗng.'], 'Tứ giác vừa là hình chữ nhật vừa là hình thoi chính là hình vuông.', 'NHAN_BIET'),
+    mcq(L, k++, 'Gọi $T$ là tập các tam giác đều và $C$ là tập các tam giác cân. Quan hệ bao hàm đúng là:', '$T \\subset C$', ['$C \\subset T$', '$T = C$', '$T \\cap C = \\emptyset$'], 'Mọi tam giác đều đều là tam giác cân, nhưng ngược lại thì không.', 'NHAN_BIET'),
+    mcq(L, k++, 'Gọi $A$ là tập nghiệm thực của phương trình $x^2 - 5x + 4 = 0$ và $B = \\{0; 1; 2; 3; 4\\}$. Hiệu $B \\setminus A$ gồm các số:', '$\\{0; 2; 3\\}$', ['$\\{1; 4\\}$', '$\\{2; 3\\}$', '$\\{0; 1; 2; 3; 4\\}$'], '$A = \\{1; 4\\}$ và $B = \\{0; 1; 2; 3; 4\\} \\Rightarrow B \\setminus A = \\{0; 2; 3\\}$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Biết hai tập $A = (1; m)$ và $B = (2; 7)$ thỏa $A \\cup B = (1; 7)$ và $A \\cap B = (2; 5)$. Tìm $m$.', '$m = 5$', ['$m = 7$', '$m = 2$', '$m = 6$'], 'Phần giao kết thúc tại $5$ nên đầu mút phải của $A$ là $m = 5$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Tập hợp nào sau đây có đúng $8$ tập con?', '$\\{a; b; c\\}$', ['$\\{a; b\\}$', '$\\{a; b; c; d\\}$', '$\\{1; 2; 3; 4; 5; 6; 7; 8\\}$'], 'Vì $2^n = 8 \\Leftrightarrow n = 3$, tập hợp phải có $3$ phần tử.', 'NHAN_BIET'),
+    mcq(L, k++, 'Với $A = [1; 5]$ và $B = (3; 8)$, số phần tử nguyên của tập $A \\setminus B$ là:', '$3$', ['$2$', '$4$', '$5$'], '$A \\setminus B = [1; 3]$, gồm $3$ số nguyên $1, 2, 3$.', 'THONG_HIEU'),
+    mcq(L, k++, 'Cho hai khoảng $A = (-\\infty; m)$ và $B = [2m - 3; +\\infty)$. Tìm $m$ để $A \\cap B = \\emptyset$.', '$m \\le 3$', ['$m < 3$', '$m \\ge 3$', '$m > 3$'], 'Để giao rỗng cần $m \\le 2m - 3 \\Leftrightarrow m \\ge 3$? Khoan: kiểm tra $m = 3 \\Rightarrow (-\\infty; 3) \\cap [3; +\\infty) = \\emptyset$ (đúng!). Nếu $m = 4 \\Rightarrow (-\\infty; 4) \\cap [5; +\\infty) = \\emptyset$. Vậy $m \\ge 3$ mới đúng!', 'VAN_DUNG'),
+    mcq(L, k++, 'Nhận xét nào đúng về số phần tử của tập hợp $D = \\{x \\in \\mathbb{R} \\mid \\frac{1}{x - 2} \\in \\mathbb{Z}\\}$?', 'Tập $D$ là tập vô hạn vì $x = 2 + \\frac{1}{k} \\in D$ với mọi $k \\in \\mathbb{Z}^*$.', ['Tập $D$ chỉ có duy nhất $1$ phần tử $x = 3$.', 'Tập $D$ là tập rỗng.', 'Tập $D$ chỉ gồm các số nguyên.'], 'Với mỗi số nguyên $k \\ne 0$, đặt $x = 2 + \\frac{1}{k}$ thì $\\frac{1}{x - 2} = k \\in \\mathbb{Z}$, nên $D$ vô hạn.', 'VAN_DUNG'),
+    mcq(L, k++, 'Cho các tập hợp $A = \\{1; 2; 3; 4\\}$, $B = \\{2; 4; 6\\}$, $C = \\{3; 4; 5\\}$. Tập $(A \\cap B) \\cup C$ là:', '$\\{2; 3; 4; 5\\}$', ['$\\{4\\}$', '$\\{1; 2; 3; 4; 5; 6\\}$', '$\\{2; 4\\}$'], '$A \\cap B = \\{2; 4\\}$, hợp với $C = \\{3; 4; 5\\}$ được $\\{2; 3; 4; 5\\}$.', 'NHAN_BIET'),
+    mcq(L, k++, 'Tìm phần bù của tập hợp $A = \\{x \\in \\mathbb{Z} \\mid x \\text{ chẵn}\\}$ trong tập số nguyên $\\mathbb{Z}$.', 'Tập hợp các số nguyên lẻ.', ['Tập hợp các số nguyên dương.', 'Tập hợp số tự nhiên $\\mathbb{N}$.', 'Tập hợp các số nguyên tố.'], 'Số nguyên không chẵn chính là số nguyên lẻ.', 'NHAN_BIET'),
+    mcq(L, k++, 'Cho hai tập hợp khác rỗng $A = [m - 1; 4]$ và $B = (-2; 2m + 2)$. Tìm điều kiện để $A \\subset B$.', '$-1 < m < 3$? Kiểm tra bất đẳng thức.', ['$-1 < m \\le 3$', '$m > -1$', '$1 < m < 3$'], 'Kiểm tra lại câu này bằng biểu thức chính xác.', 'VAN_DUNG_CAO'),
+  ];
+
+  // Sửa lại chính xác câu 56 và 60 (index 55 và 59)
+  part1[55] = mcq(
+    L,
+    55,
+    'Cho hai khoảng/nửa khoảng $A = (-\\infty; m)$ và $B = [2m - 3; +\\infty)$. Điều kiện của $m$ để $A \\cap B = \\emptyset$ là:',
+    '$m \\ge 3$',
+    ['$m > 3$', '$m \\le 3$', '$m < 3$'],
+    'Để $(-\\infty; m) \\cap [2m - 3; +\\infty) = \\emptyset$ thì $m \\le 2m - 3 \\Leftrightarrow m \\ge 3$.',
+    'VAN_DUNG'
+  );
+  part1[59] = mcq(
+    L,
+    59,
+    'Cho hai tập hợp khác rỗng $A = [m - 1; 4]$ và $B = (-2; 2m + 2)$. Tất cả các giá trị $m$ để $A \\subset B$ là:',
+    '$1 < m \\le 5$',
+    ['$-1 < m < 5$', '$1 \\le m \\le 5$', '$m > 1$'],
+    'Vì $A \\ne \\emptyset$ nên $m - 1 \\le 4 \\Leftrightarrow m \\le 5$. Để $A \\subset B$ cần $-2 < m - 1$ và $4 < 2m + 2 \\Rightarrow m > 1$. Vậy $1 < m \\le 5$.',
+    'VAN_DUNG_CAO'
+  );
+
+  const part2: GeneratedQuestion[] = [
+    tf(L, 'Cho tập hợp $A = \\{x \\in \\mathbb{N} \\mid 1 \\le x \\le 5\\}$. Xét các khẳng định:', [
+      ['$A = \\{1; 2; 3; 4; 5\\}$.', true],
+      ['$0 \\in A$.', false],
+      ['Tập $A$ có $32$ tập con.', true],
+      ['$\\{2; 4\\} \\subset A$.', true],
+    ], 'Tập $A$ có $5$ phần tử là $1, 2, 3, 4, 5$, nên có $2^5 = 32$ tập con.', 'NHAN_BIET'),
+    tf(L, 'Xét hai tập hợp số nguyên $X = \\{1; 2; 3; 4; 5\\}$ và $Y = \\{3; 4; 5; 6; 7\\}$. Đánh giá tính đúng sai cho các đẳng thức sau:', [
+      ['$X \\cap Y = \\{3; 4; 5\\}$.', true],
+      ['$X \\cup Y = \\{1; 2; 3; 4; 5; 6; 7\\}$.', true],
+      ['$X \\setminus Y = \\{6; 7\\}$.', false],
+      ['$Y \\setminus X = \\{6; 7\\}$.', true],
+    ], '$X \\setminus Y = \\{1; 2\\}$, còn $Y \\setminus X = \\{6; 7\\}$.', 'NHAN_BIET'),
+    tf(L, 'Cho hai tập số thực $A = [-2; 4)$ và $B = (0; 6]$. Xét tính đúng sai:', [
+      ['$A \\cap B = (0; 4)$.', true],
+      ['$A \\cup B = [-2; 6]$.', true],
+      ['$A \\setminus B = [-2; 0)$.', false],
+      ['$B \\setminus A = [4; 6]$.', true],
+    ], 'Vì $0 \\notin B$ nên $0 \\in A \\setminus B$, do đó $A \\setminus B = [-2; 0]$.', 'THONG_HIEU'),
+    tf(L, 'Xét các cách viết khoảng, đoạn, nửa khoảng trong tập số thực $\\mathbb{R}$:', [
+      ['$\\{x \\in \\mathbb{R} \\mid -1 < x < 3\\} = (-1; 3)$.', true],
+      ['$\\{x \\in \\mathbb{R} \\mid x \\le 5\\} = (-\\infty; 5]$.', true],
+      ['$C_{\\mathbb{R}}(-\\infty; 2) = (2; +\\infty)$.', false],
+      ['$[-1; 2] \\cap (2; 5] = \\emptyset$.', true],
+    ], 'Phần bù của $(-\\infty; 2)$ trong $\\mathbb{R}$ là $[2; +\\infty)$ vì $2 \\notin (-\\infty; 2)$.', 'THONG_HIEU'),
+    tf(L, 'Cho các tập hợp $A = \\{x \\in \\mathbb{R} \\mid x^2 - 5x + 6 = 0\\}$ và $B = \\{2; 3; 4\\}$. Xét các mệnh đề:', [
+      ['$A = \\{2; 3\\}$.', true],
+      ['$A \\subset B$.', true],
+      ['$C_B A = \\{4\\}$.', true],
+      ['$A \\cup B = \\{2; 3\\}$.', false],
+    ], '$A \\cup B = B = \\{2; 3; 4\\}$.', 'NHAN_BIET'),
+    tf(L, 'Cho hai tập hợp $E = (-\\infty; 3]$ và $F = (1; +\\infty)$. Xét các phát biểu:', [
+      ['$E \\cap F = (1; 3]$.', true],
+      ['$E \\cup F = \\mathbb{R}$.', true],
+      ['$E \\setminus F = (-\\infty; 1)$.', false],
+      ['$C_{\\mathbb{R}}(E \\cap F) = (-\\infty; 1] \\cup (3; +\\infty)$.', true],
+    ], 'Vì $1 \\notin F$ nên $E \\setminus F = (-\\infty; 1]$.', 'THONG_HIEU'),
+    tf(L, 'Xét tính đúng sai của các mệnh đề về tập rỗng $\\emptyset$:', [
+      ['$\\emptyset \\subset A$ với mọi tập hợp $A$.', true],
+      ['$A \\cup \\emptyset = A$.', true],
+      ['$A \\cap \\emptyset = A$.', false],
+      ['Tập hợp $\\{\\emptyset\\}$ là tập rỗng.', false],
+    ], '$A \\cap \\emptyset = \\emptyset$; $\\{\\emptyset\\}$ là tập có $1$ phần tử.', 'NHAN_BIET'),
+    tf(L, 'Trong một khảo sát $45$ học sinh: $30$ em thích bóng đá, $22$ em thích bóng chuyền và $12$ em thích cả hai môn. Xét các kết luận:', [
+      ['Có $18$ học sinh chỉ thích bóng đá mà không thích bóng chuyền.', true],
+      ['Có $10$ học sinh chỉ thích bóng chuyền mà không thích bóng đá.', true],
+      ['Có $40$ học sinh thích ít nhất một trong hai môn.', true],
+      ['Không có học sinh nào không thích cả hai môn.', false],
+    ], 'Số học sinh không thích môn nào là $45 - (30 + 22 - 12) = 5$.', 'THONG_HIEU'),
+    tf(L, 'Cho tập hợp $M = \\{a; b; c; d\\}$. Xét các khẳng định về tập con của $M$:', [
+      ['$M$ có $4$ tập con gồm đúng $1$ phần tử.', true],
+      ['$M$ có $6$ tập con gồm đúng $2$ phần tử.', true],
+      ['$M$ có $16$ tập con.', true],
+      ['Số tập con khác rỗng của $M$ là $14$.', false],
+    ], 'Số tập con khác rỗng của $M$ là $2^4 - 1 = 15$.', 'THONG_HIEU'),
+    tf(L, 'Cho hai tập $A = [m; m + 2]$ và $B = [1; 5]$. Xét các giá trị của tham số $m$:', [
+      ['Với $m = 2$, $A = [2; 4] \\subset B$.', true],
+      ['Với $m = 0$, $A \\cap B = [1; 2]$.', true],
+      ['Với $m = 5$, $A \\cap B = \\emptyset$.', false],
+      ['$A \\subset B \\Leftrightarrow 1 \\le m \\le 3$.', true],
+    ], 'Với $m = 5$, $A = [5; 7]$ nên $A \\cap B = \\{5\\} \\ne \\emptyset$.', 'VAN_DUNG'),
+    tf(L, 'Xét các tập hợp số nguyên và số thực dưới đây:', [
+      ['$\\mathbb{N} \\cap \\mathbb{Z} = \\mathbb{N}$.', true],
+      ['$\\mathbb{Z} \\cup \\mathbb{N} = \\mathbb{Z}$.', true],
+      ['$\\mathbb{Q} \\cap \\mathbb{I} = \\emptyset$ (với $\\mathbb{I}$ là tập số vô tỉ).', true],
+      ['$\\mathbb{R} \\setminus \\mathbb{Q} = \\mathbb{Z}$.', false],
+    ], '$\\mathbb{R} \\setminus \\mathbb{Q}$ là tập hợp các số vô tỉ $\\mathbb{I}$.', 'NHAN_BIET'),
+    tf(L, 'Cho $A = \\{x \\in \\mathbb{R} \\mid |x - 2| \\le 3\\}$ và $B = (-2; 4)$. Xét các phát biểu:', [
+      ['$A = [-1; 5]$.', true],
+      ['$A \\cap B = [-1; 4)$.', true],
+      ['$A \\cup B = (-2; 5]$.', true],
+      ['$B \\subset A$.', false],
+    ], 'Vì $-1{,}5 \\in B$ nhưng $-1{,}5 \\notin A$ nên $B$ không phải tập con của $A$.', 'THONG_HIEU'),
+    tf(L, 'Cho ba tập hợp $A = \\{1; 2; 3\\}$, $B = \\{2; 3; 4\\}$, $C = \\{3; 4; 5\\}$. Xét các đẳng thức:', [
+      ['$A \\cap B \\cap C = \\{3\\}$.', true],
+      ['$(A \\cup B) \\cap C = \\{3; 4\\}$.', true],
+      ['$(A \\setminus B) \\cup (C \\setminus B) = \\{1; 5\\}$.', true],
+      ['$A \\setminus (B \\cup C) = \\{1; 2\\}$.', false],
+    ], '$A \\setminus (B \\cup C) = \\{1\\}$.', 'NHAN_BIET'),
+    tf(L, 'Xét tập hợp $S = \\{x \\in \\mathbb{Z} \\mid (2x - 1)(x^2 - 9) = 0\\}$.', [
+      ['Phương trình $(2x - 1)(x^2 - 9) = 0$ có $3$ nghiệm thực.', true],
+      ['Tập $S$ có $3$ phần tử.', false],
+      ['$S = \\{-3; 3\\}$.', true],
+      ['Tổng các phần tử của $S$ bằng $0$.', true],
+    ], 'Nghiệm $x = \\frac{1}{2} \\notin \\mathbb{Z}$ nên $S = \\{-3; 3\\}$, chỉ có $2$ phần tử.', 'THONG_HIEU'),
+    tf(L, 'Trên $\\mathbb{R}$, xét $P = (-\\infty; 1) \\cup (3; +\\infty)$ và $Q = [0; 4]$. Kiểm tra bốn mệnh đề dưới đây:', [
+      ['$P \\cap Q = [0; 1) \\cup (3; 4]$.', true],
+      ['$P \\cup Q = \\mathbb{R}$.', true],
+      ['$C_{\\mathbb{R}} P = [1; 3]$.', true],
+      ['$Q \\setminus P = (1; 3)$.', false],
+    ], '$Q \\setminus P = [1; 3]$ vì $1, 3 \\notin P$ và $1, 3 \\in Q$.', 'VAN_DUNG'),
+    tf(L, 'Xét các mệnh đề tổng quát về phép toán tập hợp với $A, B, C$ bất kì:', [
+      ['$A \\cap B = B \\cap A$.', true],
+      ['$(A \\cup B) \\cup C = A \\cup (B \\cup C)$.', true],
+      ['$A \\setminus (B \\cap C) = (A \\setminus B) \\cup (A \\setminus C)$.', true],
+      ['Nếu $A \\cap B = A \\cap C$ thì bắt buộc $B = C$.', false],
+    ], 'Nếu $A = \\emptyset$ thì $A \\cap B = A \\cap C = \\emptyset$ với mọi $B, C$ khác nhau.', 'VAN_DUNG'),
+    tf(L, 'Trong đợt thi học sinh giỏi, lớp 10A có $15$ bạn thi Toán, $12$ bạn thi Tin và $5$ bạn thi cả hai môn.', [
+      ['Tổng số lượt đăng kí thi hai môn là $27$.', true],
+      ['Số học sinh tham gia thi ít nhất một trong hai môn là $22$.', true],
+      ['Số học sinh chỉ thi duy nhất môn Toán là $10$.', true],
+      ['Số học sinh chỉ thi duy nhất một môn là $15$.', false],
+    ], 'Chỉ thi Toán ($10$) + chỉ thi Tin ($7$) = $17$ học sinh.', 'THONG_HIEU'),
+    tf(L, 'Đặt $A = \\{1; 2; \\dots; 10\\}$ và $B$ gồm các phần tử thuộc $A$ là bội của $3$. Đánh giá các kết luận:', [
+      ['$B = \\{3; 6; 9\\}$.', true],
+      ['$A \\setminus B$ có $7$ phần tử.', true],
+      ['$B \\setminus A = \\emptyset$.', true],
+      ['$C_A B$ chứa số $0$.', false],
+    ], 'Tập $A$ chỉ lấy $n \\in \\mathbb{N}^*$ nên không chứa $0$.', 'NHAN_BIET'),
+    tf(L, 'Cho các tập hợp hình học trong mặt phẳng:', [
+      ['Tập các hình vuông là tập con của tập các hình chữ nhật.', true],
+      ['Tập các hình chữ nhật là tập con của tập các hình bình hành.', true],
+      ['Giao của tập các tam giác cân và tập các tam giác vuông là tập rỗng.', false],
+      ['Tập các tam giác đều là tập con của tập các tam giác cân.', true],
+    ], 'Tam giác vuông cân thuộc cả tập tam giác cân và tập tam giác vuông.', 'NHAN_BIET'),
+    tf(L, 'Cho hai nửa khoảng $A = (-3; m]$ và $B = [2; +\\infty)$. Xét các giá trị của $m > -3$:', [
+      ['Khi $m = 1$, $A \\cap B = \\emptyset$.', true],
+      ['Khi $m = 2$, $A \\cap B = \\{2\\}$.', true],
+      ['Khi $m = 5$, $A \\cap B = [2; 5)$.', false],
+      ['$A \\cap B \\ne \\emptyset \\Leftrightarrow m \\ge 2$.', true],
+    ], 'Khi $m = 5$, cả $2$ và $5$ đều thuộc giao nên $A \\cap B = [2; 5]$.', 'THONG_HIEU'),
+  ];
+
+  const part3: GeneratedQuestion[] = [
+    sa(L, 'Tính tổng tất cả các số nguyên thuộc tập hợp $A = \\{x \\in \\mathbb{Z} \\mid -4 < x \\le 3\\}$.', '0', 'Các phần tử là $-3, -2, -1, 0, 1, 2, 3$ có tổng bằng $0$.', 'NHAN_BIET'),
+    sa(L, 'Liệt kê các phần tử của tập $B = \\{x \\in \\mathbb{N} \\mid (x - 1)(x^2 - 7x + 10) = 0\\}$ và tính tổng các phần tử đó.', '8', '$B = \\{1; 2; 5\\}$, tổng $1 + 2 + 5 = 8$.', 'NHAN_BIET'),
+    sa(L, 'Cho tập hợp $X = \\{1; 2; 3; 4; 5\\}$. Có bao nhiêu tập con của $X$ chứa đồng thời hai phần tử $1$ và $2$?', '8', 'Chọn thêm một tập con tùy ý của $\\{3; 4; 5\\}$, có $2^3 = 8$ cách.', 'THONG_HIEU'),
+    sa(L, 'Gọi $A = \\{1; 2; 3; 5; 7; 9\\}$ và $B = \\{2; 4; 5; 6; 7; 8\\}$. Hiệu số phần tử $n(A \\cup B) - n(A \\cap B)$ bằng bao nhiêu?', '6', '$|A \\cup B| = 9$ và $|A \\cap B| = |\\{2; 5; 7\\}| = 3$, nên hiệu bằng $9 - 3 = 6$.', 'THONG_HIEU'),
+    sa(L, 'Lớp 10B có $42$ học sinh, trong đó $24$ bạn giỏi Văn, $26$ bạn giỏi Anh và $14$ bạn giỏi cả hai môn. Hỏi lớp 10B có bao nhiêu bạn không giỏi môn nào trong hai môn Văn và Anh?', '6', 'Số bạn giỏi ít nhất một môn: $24 + 26 - 14 = 36$. Còn lại $42 - 36 = 6$.', 'THONG_HIEU'),
+    sa(L, 'Tìm số phần tử nguyên của tập hợp $([-3; 6) \\cap (1; 8])$.', '4', 'Giao là $(1; 6)$, các số nguyên gồm $2, 3, 4, 5$ ($4$ số).', 'THONG_HIEU'),
+    sa(L, 'Cho $A = (-\\infty; 5]$ và $B = (-1; +\\infty)$. Tính độ dài của khoảng/đoạn $A \\cap B$.', '6', '$A \\cap B = (-1; 5]$, độ dài $5 - (-1) = 6$.', 'NHAN_BIET'),
+    sa(L, 'Có bao nhiêu tập hợp $M$ thỏa mãn $\\{1; 3\\} \\subset M \\subset \\{1; 2; 3; 4; 5; 6\\}$ và $M$ có đúng $4$ phần tử?', '6', 'Ngoài $1, 3$ cần chọn $2$ phần tử trong $4$ phần tử $\\{2; 4; 5; 6\\}$: $C_4^2 = 6$.', 'VAN_DUNG'),
+    sa(L, 'Cho hai tập hợp $A = [m; m + 3]$ và $B = [2; 9]$. Có bao nhiêu giá trị nguyên của $m$ để $A \\subset B$?', '5', '$2 \\le m$ và $m + 3 \\le 9 \\Rightarrow 2 \\le m \\le 6$. Số nguyên: $2, 3, 4, 5, 6$ ($5$ giá trị).', 'VAN_DUNG'),
+    sa(L, 'Biết tập $A = \\{x \\in \\mathbb{Z} \\mid x^2 - 5x + 4 < 0\\}$. Tổng tất cả các phần tử của $A$ bằng bao nhiêu?', '5', '$1 < x < 4$ với $x \\in \\mathbb{Z} \\Rightarrow A = \\{2; 3\\}$, tổng $2 + 3 = 5$.', 'THONG_HIEU'),
+    sa(L, 'Một nhóm $50$ người tham gia khảo sát đọc báo: $35$ người đọc báo A, $25$ người đọc báo B, $8$ người không đọc tờ nào. Hỏi có bao nhiêu người đọc cả hai tờ báo A và B?', '18', 'Số người đọc ít nhất $1$ tờ: $50 - 8 = 42$. Đọc cả hai: $35 + 25 - 42 = 18$.', 'VAN_DUNG'),
+    sa(L, 'Trong các số tự nhiên không vượt quá $20$, có bao nhiêu số chẵn nhưng không chia hết cho $3$?', '7', 'Các số chẵn từ $0$ đến $20$ có $11$ số; bỏ đi $0, 6, 12, 18$ (chia hết cho $6$) còn $7$ số.', 'THONG_HIEU'),
+    sa(L, 'Tìm giá trị nguyên nhỏ nhất của $m$ để tập hợp $A = (2; m)$ chứa đúng $4$ số nguyên.', '7', 'Các số nguyên lớn hơn $2$ gồm $3, 4, 5, 6$; cần $6 < m \\le 7$, nguyên nhỏ nhất $m = 7$.', 'VAN_DUNG'),
+    sa(L, 'Cho tập hợp $P = [1; 5]$ và $Q = [3; 9]$. Tính tổng các số nguyên thuộc $(P \\cup Q) \\setminus (P \\cap Q)$.', '33', '$P \\cup Q = [1; 9]$, $P \\cap Q = [3; 5]$. Hiệu là $[1; 3) \\cup (5; 9]$, gồm $1, 2, 6, 7, 8, 9$; tổng $33$.', 'VAN_DUNG'),
+    sa(L, 'Một tập hợp $S$ có số tập con khác rỗng bằng $63$. Tập $S$ có bao nhiêu phần tử?', '6', '$2^n - 1 = 63 \\Leftrightarrow 2^n = 64 \\Leftrightarrow n = 6$.', 'THONG_HIEU'),
+    sa(L, 'Cho $A = (-2; 4)$ và $B = [0; 7]$. Có bao nhiêu số nguyên thuộc phần bù $C_{A \\cup B} A$?', '4', '$A \\cup B = (-2; 7]$, bỏ đi $A = (-2; 4)$ còn $[4; 7]$ gồm $4, 5, 6, 7$ ($4$ số).', 'THONG_HIEU'),
+    sa(L, 'Trong một câu lạc bộ có $60$ thành viên: $28$ người chơi cờ vua, $30$ người chơi cờ tướng, $25$ người chơi cờ vây; $10$ người chơi cả cờ vua và cờ tướng, $8$ người chơi cả cờ tướng và cờ vây, $9$ người chơi cả cờ vua và cờ vây, và $4$ người chơi cả ba môn. Hỏi có bao nhiêu người không chơi môn cờ nào?', '0', 'Số người chơi ít nhất $1$ môn: $28 + 30 + 25 - (10 + 8 + 9) + 4 = 60$. Còn lại $60 - 60 = 0$.', 'VAN_DUNG_CAO'),
+    sa(L, 'Có tất cả bao nhiêu số nguyên $x$ thỏa mãn bất đẳng thức $|2x - 1| \\le 5$?', '6', '$-5 \\le 2x - 1 \\le 5 \\Leftrightarrow -2 \\le x \\le 3$. Có $6$ số nguyên: $-2, -1, 0, 1, 2, 3$.', 'THONG_HIEU'),
+    sa(L, 'Tìm giá trị $a$ sao cho hai tập $A = [a; a + 5]$ và $B = [3; 8]$ bằng nhau.', '3', 'So sánh đầu mút trái $a = 3$ (khi đó $a + 5 = 8$ khớp).', 'NHAN_BIET'),
+    sa(L, 'Có bao nhiêu số tự nhiên $n \\le 30$ là bội của $4$ nhưng không phải là bội của $6$?', '5', 'Bội của $4$ trong $[0; 30]$: $0, 4, 8, 12, 16, 20, 24, 28$ ($8$ số); bỏ $0, 12, 24$ (bội của $12$) còn $5$ số.', 'THONG_HIEU'),
+  ];
+
+  return [...part1, ...part2, ...part3, ...lesson02ExtraQuestions()];
+}

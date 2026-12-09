@@ -1,0 +1,481 @@
+import { PeriodicExamDetail } from '../../types/math.ts';
+
+export const midterm1Exam: PeriodicExamDetail = {
+  slug: 'giua-hk1',
+  orderNumber: 1,
+  title: 'Kiểm tra giữa học kỳ I',
+  subtitle: 'Mệnh đề & Tập hợp · Bất phương trình bậc nhất hai ẩn · Hệ thức lượng trong tam giác',
+  semesterLabel: 'Học kỳ I · Tuần 1–9',
+  textbookRef: 'SGK Toán 10 – Kết nối tri thức với cuộc sống (Tập 1)',
+  durationMinutes: 90,
+  totalPoints: 10,
+  totalQuestions: 22,
+  partBreakdown: {
+    part1Count: 12,
+    part2Count: 4,
+    part3Count: 6,
+  },
+  scope: {
+    overview:
+      'Đề kiểm tra đánh giá kiến thức và năng lực giải quyết vấn đề toán học nửa đầu Học kỳ I theo đúng lộ trình Tập 1 SGK Toán 10 Kết nối tri thức với cuộc sống, biên soạn theo cấu trúc 22 câu trắc nghiệm chuẩn của Bộ GD&ĐT.',
+    ppctNote:
+      'Lưu ý phân phối chương trình: Đề chuẩn bám sát Chương I, Chương II và Chương III (SGK Toán 10 KNTT). Trường hợp nhà trường giảng dạy theo thứ tự riêng (ví dụ học thêm khái niệm mở đầu Vectơ hoặc chưa học hết Định lí sin/côsin), giáo viên điều chỉnh tỉ lệ câu hỏi tương ứng để không đưa nội dung chưa dạy vào đề.',
+    topics: [
+      {
+        chapterTitle: 'Chương I: Mệnh đề và tập hợp',
+        lessons: ['Bài 1: Mệnh đề', 'Bài 2: Tập hợp và các phép toán trên tập hợp'],
+        keyRequirements: [
+          'Nhận biết mệnh đề, mệnh đề chứa biến, mệnh đề phủ định, mệnh đề kéo theo, mệnh đề đảo và hai mệnh đề tương đương.',
+          'Sử dụng đúng các kí hiệu $\\forall, \\exists$ và phát biểu phủ định của mệnh đề có chứa lượng từ.',
+          'Xác định tập hợp con, thực hiện phép giao, hợp, hiệu, phần bù trên tập hợp số và biểu diễn trên trục số, biểu đồ Ven.',
+        ],
+      },
+      {
+        chapterTitle: 'Chương II: Bất phương trình và hệ bất phương trình bậc nhất hai ẩn',
+        lessons: [
+          'Bài 3: Bất phương trình bậc nhất hai ẩn',
+          'Bài 4: Hệ bất phương trình bậc nhất hai ẩn',
+        ],
+        keyRequirements: [
+          'Nhận biết bất phương trình và hệ bất phương trình bậc nhất hai ẩn; kiểm tra một cặp số là nghiệm.',
+          'Biểu diễn được miền nghiệm của bất phương trình và hệ bất phương trình bậc nhất hai ẩn trên mặt phẳng tọa độ $Oxy$.',
+          'Vận dụng tìm giá trị lớn nhất, giá trị nhỏ nhất của biểu thức $F(x; y) = ax + by$ trong bài toán tối ưu thực tiễn (kể cả miền nghiệm nguyên).',
+        ],
+      },
+      {
+        chapterTitle: 'Chương III: Hệ thức lượng trong tam giác',
+        lessons: [
+          'Bài 5: Giá trị lượng giác của một góc từ $0^\\circ$ đến $180^\\circ$',
+          'Bài 6: Hệ thức lượng trong tam giác',
+        ],
+        keyRequirements: [
+          'Tính và vận dụng giá trị lượng giác của các góc đặc biệt, hai góc bù nhau và phụ nhau.',
+          'Áp dụng định lí côsin, định lí sin và các công thức diện tích tam giác ($S = \\frac{1}{2}ab\\sin C$, $S = \\frac{abc}{4R}$, $S = pr$, công thức Heron) để giải tam giác và đo đạc thực tế.',
+        ],
+      },
+    ],
+    matrix: [
+      {
+        topic: 'Chương I: Mệnh đề & Tập hợp',
+        nhanBiet: '4 câu P.I (1,0đ) · 1 câu P.II (1,0đ)',
+        thongHieu: '1 câu P.I (0,25đ) · 1 câu P.III (0,5đ)',
+        vanDung: '1 câu P.II (1,0đ)',
+        vanDungCao: '—',
+        totalPoints: 3.75,
+      },
+      {
+        topic: 'Chương II: BPT & Hệ BPT bậc nhất hai ẩn',
+        nhanBiet: '2 câu P.I (0,5đ)',
+        thongHieu: '1 câu P.I (0,25đ) · 1 câu P.II (1,0đ)',
+        vanDung: '1 câu P.III (0,5đ)',
+        vanDungCao: '1 câu P.III (0,5đ)',
+        totalPoints: 2.75,
+      },
+      {
+        topic: 'Chương III: Hệ thức lượng trong tam giác',
+        nhanBiet: '2 câu P.I (0,5đ)',
+        thongHieu: '2 câu P.I (0,5đ) · 1 câu P.III (0,5đ)',
+        vanDung: '1 câu P.II (1,0đ) · 1 câu P.III (0,5đ)',
+        vanDungCao: '1 câu P.III (0,5đ)',
+        totalPoints: 3.5,
+      },
+    ],
+    cognitiveSummary: {
+      nhanBiet: {
+        points: 3.0,
+        percent: 30,
+        description: '8 câu Phần I (2,0đ) + 1 câu Phần II (1,0đ)',
+      },
+      thongHieu: {
+        points: 3.0,
+        percent: 30,
+        description: '4 câu Phần I (1,0đ) + 1 câu Phần II (1,0đ) + 2 câu Phần III (1,0đ)',
+      },
+      vanDung: {
+        points: 3.0,
+        percent: 30,
+        description: '2 câu Phần II (2,0đ) + 2 câu Phần III (1,0đ)',
+      },
+      vanDungCao: {
+        points: 1.0,
+        percent: 10,
+        description: '2 câu Phần III Trả lời ngắn phân hóa (1,0đ)',
+      },
+    },
+    scoringRules: [
+      {
+        part: 'Phần I · Trắc nghiệm nhiều lựa chọn',
+        count: '12 câu (Câu 1 – Câu 12)',
+        maxPoints: 3.0,
+        rule: 'Mỗi câu trả lời đúng được 0,25 điểm.',
+      },
+      {
+        part: 'Phần II · Trắc nghiệm Đúng / Sai',
+        count: '4 câu × 4 ý (Câu 13 – Câu 16)',
+        maxPoints: 4.0,
+        rule: 'Mỗi câu tối đa 1,0 điểm: đúng 1 ý = 0,25đ; đúng 2 ý = 0,50đ; đúng 3 ý = 0,75đ; đúng cả 4 ý = 1,00đ.',
+      },
+      {
+        part: 'Phần III · Trắc nghiệm trả lời ngắn',
+        count: '6 câu (Câu 17 – Câu 22)',
+        maxPoints: 3.0,
+        rule: 'Mỗi câu điền đúng kết quả số được 0,50 điểm.',
+      },
+    ],
+  },
+  questions: [
+    // PHẦN I: 12 CÂU (8 NB + 4 TH)
+    {
+      id: 'gk1-q1',
+      number: 1,
+      part: 1,
+      difficulty: 'NHAN_BIET',
+      points: 0.25,
+      topicRef: 'Chương I · Bài 1: Mệnh đề',
+      content: 'Trong các câu sau, câu nào là một mệnh đề toán học?',
+      optionA: 'Số $2025$ chia hết cho $3$.',
+      optionB: 'Phương trình $x^2 + 1 = 0$ có nghiệm thực không?',
+      optionC: 'Hãy ôn tập thật kỹ trước khi làm bài kiểm tra!',
+      optionD: '$2x - 5 > 0$.',
+      correctAnswer: 'A',
+      explanation:
+        'Mệnh đề toán học là một khẳng định có tính đúng hoặc sai xác định. Câu A là mệnh đề đúng (vì $2+0+2+5 = 9 \\vdots 3$). Câu B là câu hỏi, câu C là câu cầu khiến, câu D là mệnh đề chứa biến.',
+    },
+    {
+      id: 'gk1-q2',
+      number: 2,
+      part: 1,
+      difficulty: 'NHAN_BIET',
+      points: 0.25,
+      topicRef: 'Chương I · Bài 1: Mệnh đề',
+      content: 'Mệnh đề phủ định của mệnh đề $P$: "$\\forall x \\in \\mathbb{R},\\; x^2 + 2x + 3 > 0$" là:',
+      optionA: '$\\overline{P}$: "$\\forall x \\in \\mathbb{R},\\; x^2 + 2x + 3 \\le 0$".',
+      optionB: '$\\overline{P}$: "$\\exists x \\in \\mathbb{R},\\; x^2 + 2x + 3 \\le 0$".',
+      optionC: '$\\overline{P}$: "$\\exists x \\in \\mathbb{R},\\; x^2 + 2x + 3 < 0$".',
+      optionD: '$\\overline{P}$: "$\\exists x \\in \\mathbb{R},\\; x^2 + 2x + 3 > 0$".',
+      correctAnswer: 'B',
+      explanation:
+        'Phủ định của lượng từ $\\forall$ là $\\exists$, và phủ định của bất đẳng thức "$> 0$" là "$\\le 0$". Do đó $\\overline{P}$ là "$\\exists x \\in \\mathbb{R},\\; x^2 + 2x + 3 \\le 0$".',
+    },
+    {
+      id: 'gk1-q3',
+      number: 3,
+      part: 1,
+      difficulty: 'NHAN_BIET',
+      points: 0.25,
+      topicRef: 'Chương I · Bài 2: Tập hợp và các phép toán trên tập hợp',
+      content: 'Cho hai tập hợp $A = \\{1; 2; 3; 5; 7\\}$ và $B = \\{2; 4; 5; 6; 7; 8\\}$. Tập hợp $A \\cap B$ là:',
+      optionA: '$\\{1; 3\\}$',
+      optionB: '$\\{1; 2; 3; 4; 5; 6; 7; 8\\}$',
+      optionC: '$\\{2; 5; 7\\}$',
+      optionD: '$\\{4; 6; 8\\}$',
+      correctAnswer: 'C',
+      explanation: 'Giao của $A$ và $B$ gồm các phần tử thuộc cả $A$ và $B$, nên $A \\cap B = \\{2; 5; 7\\}$.',
+    },
+    {
+      id: 'gk1-q4',
+      number: 4,
+      part: 1,
+      difficulty: 'NHAN_BIET',
+      points: 0.25,
+      topicRef: 'Chương I · Bài 2: Tập hợp và các phép toán trên tập hợp',
+      content:
+        'Cho hai tập hợp số $A = [-2; 4)$ và $B = (1; 6]$ được minh họa trên trục số bên dưới. Hợp của hai tập hợp $A \\cup B$ là:[graph:{"kind":"number_line","min":-3,"max":7,"ticks":[{"x":-2,"label":"-2"},{"x":1,"label":"1"},{"x":4,"label":"4"},{"x":6,"label":"6"}],"intervals":[{"from":-2,"to":4,"leftBracket":"[","rightBracket":")","color":"#2563eb","label":"A"},{"from":1,"to":6,"leftBracket":"(","rightBracket":"]","color":"#059669","label":"B"}],"caption":"Biểu diễn hai tập hợp A và B trên trục số"}]',
+      optionA: '$[-2; 6]$',
+      optionB: '$(1; 4)$',
+      optionC: '$[-2; 1]$',
+      optionD: '$(4; 6]$',
+      correctAnswer: 'A',
+      explanation: 'Lấy toàn bộ phần tử thuộc ít nhất một trong hai tập hợp $A$ hoặc $B$ ta được $A \\cup B = [-2; 6]$.',
+    },
+    {
+      id: 'gk1-q5',
+      number: 5,
+      part: 1,
+      difficulty: 'NHAN_BIET',
+      points: 0.25,
+      topicRef: 'Chương II · Bài 3: Bất phương trình bậc nhất hai ẩn',
+      content: 'Bất phương trình nào sau đây là bất phương trình bậc nhất hai ẩn?',
+      optionA: '$2x - 3y + 6 \\le 0$',
+      optionB: '$x^2 + y > 1$',
+      optionC: '$xy - 2x \\ge 3$',
+      optionD: '$\\dfrac{1}{x} + y < 2$',
+      correctAnswer: 'A',
+      explanation:
+        'Bất phương trình bậc nhất hai ẩn có dạng $ax + by \\le c$ (hoặc $<, >, \\ge$) với $a, b$ không đồng thời bằng $0$. Chỉ $2x - 3y + 6 \\le 0$ đúng dạng.',
+    },
+    {
+      id: 'gk1-q6',
+      number: 6,
+      part: 1,
+      difficulty: 'NHAN_BIET',
+      points: 0.25,
+      topicRef: 'Chương II · Bài 4: Hệ bất phương trình bậc nhất hai ẩn',
+      content:
+        'Cho hệ bất phương trình $\\begin{cases} x + y \\ge 2 \\\\ 2x - y < 3 \\end{cases}$. Điểm nào sau đây thuộc miền nghiệm của hệ đã cho?',
+      optionA: '$N(3; 1)$',
+      optionB: '$P(0; 1)$',
+      optionC: '$Q(2; -1)$',
+      optionD: '$M(1; 2)$',
+      correctAnswer: 'D',
+      explanation:
+        'Thay $M(1; 2)$ vào hệ: $1 + 2 = 3 \\ge 2$ (đúng) và $2(1) - 2 = 0 < 3$ (đúng). Các điểm còn lại đều vi phạm ít nhất một bất phương trình.',
+    },
+    {
+      id: 'gk1-q7',
+      number: 7,
+      part: 1,
+      difficulty: 'NHAN_BIET',
+      points: 0.25,
+      topicRef: 'Chương III · Bài 5: Giá trị lượng giác',
+      content: 'Giá trị của biểu thức $P = \\cos 120^\\circ + \\sin 150^\\circ$ bằng:',
+      optionA: '$1$',
+      optionB: '$0$',
+      optionC: '$-1$',
+      optionD: '$\\sqrt{3}$',
+      correctAnswer: 'B',
+      explanation: 'Ta có $\\cos 120^\\circ = -\\dfrac{1}{2}$ và $\\sin 150^\\circ = \\dfrac{1}{2}$, suy ra $P = -\\dfrac{1}{2} + \\dfrac{1}{2} = 0$.',
+    },
+    {
+      id: 'gk1-q8',
+      number: 8,
+      part: 1,
+      difficulty: 'NHAN_BIET',
+      points: 0.25,
+      topicRef: 'Chương III · Bài 6: Hệ thức lượng trong tam giác',
+      content: 'Cho tam giác $ABC$ có $BC = a$, $AC = b$, $AB = c$. Hệ thức nào sau đây đúng theo định lí côsin?',
+      optionA: '$a^2 = b^2 + c^2 + 2bc\\cos A$',
+      optionB: '$a^2 = b^2 + c^2 - bc\\cos A$',
+      optionC: '$a^2 = b^2 + c^2 - 2bc\\cos A$',
+      optionD: '$a^2 = b^2 - c^2 - 2bc\\cos A$',
+      correctAnswer: 'C',
+      explanation: 'Theo định lí côsin trong tam giác $ABC$: $a^2 = b^2 + c^2 - 2bc\\cos A$.',
+    },
+    {
+      id: 'gk1-q9',
+      number: 9,
+      part: 1,
+      difficulty: 'THONG_HIEU',
+      points: 0.25,
+      topicRef: 'Chương I · Bài 2: Tập hợp và các phép toán trên tập hợp',
+      content:
+        'Cho hai tập hợp $A = \\{x \\in \\mathbb{R} \\mid -3 < x \\le 5\\}$ và $B = \\{x \\in \\mathbb{R} \\mid x \\ge 2\\}$. Tập hợp $A \\setminus B$ là:',
+      optionA: '$(-3; 2]$',
+      optionB: '$(-3; 2)$',
+      optionC: '$[2; 5]$',
+      optionD: '$(5; +\\infty)$',
+      correctAnswer: 'B',
+      explanation:
+        'Ta có $A = (-3; 5]$ và $B = [2; +\\infty)$. Hiệu $A \\setminus B$ gồm các số thuộc $A$ nhưng không thuộc $B$, tức $-3 < x < 2$, hay $A \\setminus B = (-3; 2)$.',
+    },
+    {
+      id: 'gk1-q10',
+      number: 10,
+      part: 1,
+      difficulty: 'THONG_HIEU',
+      points: 0.25,
+      topicRef: 'Chương II · Bài 3: Bất phương trình bậc nhất hai ẩn',
+      content:
+        'Phần nửa mặt phẳng không bị tô màu (kể cả đường thẳng bờ) trong hình bên dưới là miền nghiệm của bất phương trình nào?[graph:{"kind":"axes","xMin":-1,"xMax":5,"yMin":-1,"yMax":4,"curves":[{"kind":"linear","a":2,"b":3,"c":-6,"color":"#0f172a","label":"d","labelPos":[3.3,-0.3]}],"halfPlanes":[{"a":2,"b":3,"c":-6,"op":">=","fill":"rgba(148,163,184,0.28)"}],"points":[{"x":3,"y":0,"label":"(3;0)","dx":4,"dy":-8},{"x":0,"y":2,"label":"(0;2)","dx":6,"dy":4}],"caption":"Đường thẳng d đi qua (3; 0) và (0; 2)"}]',
+      optionA: '$2x + 3y \\le 6$',
+      optionB: '$2x + 3y \\ge 6$',
+      optionC: '$3x + 2y \\le 6$',
+      optionD: '$2x + 3y < 6$',
+      correctAnswer: 'A',
+      explanation:
+        'Đường thẳng $d$ đi qua $(3; 0)$ và $(0; 2)$ có phương trình $\\dfrac{x}{3} + \\dfrac{y}{2} = 1 \\iff 2x + 3y = 6$. Miền nghiệm (phần không tô màu) chứa gốc tọa độ $O(0; 0)$ và kể cả bờ $d$, mà $2(0)+3(0) = 0 \\le 6$, nên bất phương trình là $2x + 3y \\le 6$.',
+    },
+    {
+      id: 'gk1-q11',
+      number: 11,
+      part: 1,
+      difficulty: 'THONG_HIEU',
+      points: 0.25,
+      topicRef: 'Chương III · Bài 5: Giá trị lượng giác',
+      content: 'Cho góc tù $\\alpha \\in (90^\\circ; 180^\\circ)$ thỏa mãn $\\sin \\alpha = \\dfrac{3}{5}$. Giá trị của $\\cos \\alpha$ là:',
+      optionA: '$\\dfrac{4}{5}$',
+      optionB: '$-\\dfrac{3}{4}$',
+      optionC: '$\\dfrac{3}{4}$',
+      optionD: '$-\\dfrac{4}{5}$',
+      correctAnswer: 'D',
+      explanation:
+        'Vì $\\alpha \\in (90^\\circ; 180^\\circ)$ nên $\\cos \\alpha < 0$. Áp dụng $\\sin^2\\alpha + \\cos^2\\alpha = 1$, ta có $\\cos\\alpha = -\\sqrt{1 - \\left(\\dfrac{3}{5}\\right)^2} = -\\dfrac{4}{5}$.',
+    },
+    {
+      id: 'gk1-q12',
+      number: 12,
+      part: 1,
+      difficulty: 'THONG_HIEU',
+      points: 0.25,
+      topicRef: 'Chương III · Bài 6: Hệ thức lượng trong tam giác',
+      content: 'Cho tam giác $ABC$ có cạnh $BC = 6\\sqrt{3}$ và $\\widehat{A} = 60^\\circ$. Bán kính đường tròn ngoại tiếp $R$ của tam giác $ABC$ bằng:',
+      optionA: '$3$',
+      optionB: '$12$',
+      optionC: '$6$',
+      optionD: '$3\\sqrt{3}$',
+      correctAnswer: 'C',
+      explanation:
+        'Áp dụng định lí sin: $2R = \\dfrac{a}{\\sin A} = \\dfrac{6\\sqrt{3}}{\\sin 60^\\circ} = \\dfrac{6\\sqrt{3}}{\\frac{\\sqrt{3}}{2}} = 12 \\implies R = 6$.',
+    },
+
+    // PHẦN II: 2 CÂU ĐÚNG/SAI (1 NB + 1 TH)
+    {
+      id: 'gk1-q13',
+      number: 13,
+      part: 2,
+      difficulty: 'NHAN_BIET',
+      points: 1.0,
+      isRealWorld: true,
+      topicRef: 'Chương I · Bài 2: Tập hợp và các phép toán trên tập hợp',
+      content:
+        'Lớp 10A có $40$ học sinh. Theo khảo sát sở thích học tập, có $26$ học sinh thích môn Toán, $18$ học sinh thích môn Vật lí và $6$ học sinh không thích cả hai môn trên (minh họa bằng biểu đồ Ven bên dưới).[graph:{"kind":"venn","universeLabel":"10A","universeCount":"40 HS","sets":[{"label":"Toán (26)"},{"label":"Vật lí (18)"}],"regions":{"onlyA":"?","AB":"?","onlyB":"?","outside":"6"},"caption":"Sơ đồ Ven khảo sát sở thích của 40 học sinh lớp 10A"}]Xét tính đúng, sai của các khẳng định sau:',
+      subOptions: [
+        { label: 'a', content: 'Số học sinh thích ít nhất một trong hai môn Toán hoặc Vật lí là $34$.', isCorrect: true },
+        { label: 'b', content: 'Số học sinh thích cả hai môn Toán và Vật lí là $12$.', isCorrect: false },
+        { label: 'c', content: 'Số học sinh chỉ thích môn Toán (không thích Vật lí) là $16$.', isCorrect: true },
+        { label: 'd', content: 'Số học sinh chỉ thích đúng một trong hai môn Toán hoặc Vật lí là $24$.', isCorrect: true },
+      ],
+      explanation:
+        'a) Đúng: Số học sinh thích ít nhất một môn là $n(T \\cup L) = 40 - 6 = 34$.\nb) Sai: Số học sinh thích cả hai môn là $n(T \\cap L) = 26 + 18 - 34 = 10$ (không phải $12$).\nc) Đúng: Số học sinh chỉ thích Toán là $26 - 10 = 16$.\nd) Đúng: Số học sinh chỉ thích đúng một môn là $(26 - 10) + (18 - 10) = 16 + 8 = 24$.',
+    },
+    {
+      id: 'gk1-q14',
+      number: 14,
+      part: 2,
+      difficulty: 'THONG_HIEU',
+      points: 1.0,
+      topicRef: 'Chương II · Bài 4: Hệ bất phương trình bậc nhất hai ẩn',
+      content:
+        'Cho hệ bất phương trình $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + 2y \\le 8 \\\\ 2x + y \\le 10 \\end{cases}$ có miền nghiệm được biểu diễn bởi phần tứ giác $OABC$ trong hình vẽ sau:[graph:{"kind":"axes","xMin":-1,"xMax":7,"yMin":-1,"yMax":6,"curves":[{"kind":"linear","a":1,"b":2,"c":-8,"color":"#2563eb","label":"x+2y=8","labelPos":[4.8,2.2]},{"kind":"linear","a":2,"b":1,"c":-10,"color":"#059669","label":"2x+y=10","labelPos":[2.2,5.3]}],"polygons":[{"pts":[[0,0],[5,0],[4,2],[0,4]],"fill":"rgba(37,99,235,0.16)","stroke":"#1d4ed8"}],"points":[{"x":0,"y":0,"label":"O","dx":-12,"dy":14},{"x":5,"y":0,"label":"A(5;0)","dx":4,"dy":14},{"x":4,"y":2,"label":"B(4;2)","dx":6,"dy":-6},{"x":0,"y":4,"label":"C(0;4)","dx":6,"dy":-4}],"caption":"Miền nghiệm OABC của hệ bất phương trình"}]Xét tính đúng, sai của các khẳng định sau:',
+      subOptions: [
+        { label: 'a', content: 'Miền nghiệm của hệ là miền tứ giác $OABC$ với $O(0;0),\\; A(5;0),\\; B(4;2),\\; C(0;4)$.', isCorrect: true },
+        { label: 'b', content: 'Điểm $M(3; 3)$ thuộc miền nghiệm của hệ bất phương trình đã cho.', isCorrect: false },
+        { label: 'c', content: 'Giá trị lớn nhất của biểu thức $F(x; y) = 3x + 4y$ trên miền nghiệm là $20$.', isCorrect: true },
+        { label: 'd', content: 'Diện tích của miền nghiệm $OABC$ bằng $15$ (đơn vị diện tích).', isCorrect: false },
+      ],
+      explanation:
+        'a) Đúng: Các đỉnh lần lượt là $O(0;0)$, $A(5;0)$, giao điểm $B(4;2)$ của $x+2y=8$ và $2x+y=10$, và $C(0;4)$.\nb) Sai: Tại $M(3;3)$, $3 + 2(3) = 9 > 8$ nên không thỏa mãn $x + 2y \\le 8$.\nc) Đúng: Tính $F$ tại các đỉnh: $F(0;0)=0$, $F(5;0)=15$, $F(4;2)=3(4)+4(2)=20$, $F(0;4)=16$. Vậy $\\max F = 20$ tại $B(4;2)$.\nd) Sai: Chia tứ giác $OABC$ theo $OB$: $S_{OABC} = S_{\\triangle OAB} + S_{\\triangle OBC} = \\frac{1}{2}\\cdot 5\\cdot 2 + \\frac{1}{2}\\cdot 4\\cdot 4 = 5 + 8 = 13$ (đvdt).',
+    },
+
+    {
+      id: 'gk1-q15',
+      number: 15,
+      part: 2,
+      difficulty: 'VAN_DUNG',
+      points: 1.0,
+      topicRef: 'Chương I · Bài 2: Tập hợp và các phép toán trên tập hợp',
+      content:
+        'Cho hai tập hợp $A = (-\\infty; m + 1]$ và $B = (2m - 4; +\\infty)$ với $m$ là tham số thực. Xét tính đúng, sai của các khẳng định sau:',
+      subOptions: [
+        { label: 'a', content: 'Khi $m = 3$, tập hợp $A \\cap B = (2; 4]$.', isCorrect: true },
+        { label: 'b', content: 'Khi $m = 3$, tập hợp $A \\setminus B = (-\\infty; 2)$.', isCorrect: false },
+        { label: 'c', content: 'Tập hợp $A \\cap B = \\emptyset$ khi và chỉ khi $m \\ge 5$.', isCorrect: true },
+        { label: 'd', content: 'Có đúng $16$ giá trị nguyên của $m \\in [-10; 10]$ sao cho $C_{\\mathbb{R}}B \\subset A$.', isCorrect: true },
+      ],
+      explanation:
+        'a) Đúng: Khi $m = 3$, $A = (-\\infty; 4]$ và $B = (2; +\\infty)$, nên $A \\cap B = (2; 4]$.\nb) Sai: Khi $m = 3$, $A \\setminus B = (-\\infty; 2]$ (có chứa đầu mút $2$).\nc) Đúng: $A \\cap B = \\emptyset \\iff m + 1 \\le 2m - 4 \\iff m \\ge 5$.\nd) Đúng: Ta có $C_{\\mathbb{R}}B = (-\\infty; 2m - 4]$. Để $C_{\\mathbb{R}}B \\subset A$ cần $2m - 4 \\le m + 1 \\iff m \\le 5$. Trong đoạn $[-10; 10]$ có $m \\in \\{-10; -9; \\dots; 5\\}$, gồm $5 - (-10) + 1 = 16$ giá trị nguyên.',
+    },
+    {
+      id: 'gk1-q16',
+      number: 16,
+      part: 2,
+      difficulty: 'VAN_DUNG',
+      points: 1.0,
+      isRealWorld: true,
+      topicRef: 'Chương III · Bài 6: Hệ thức lượng trong tam giác',
+      content:
+        'Một tàu cá xuất phát từ cảng $A$ đi theo hướng $\\text{N}60^\\circ\\text{E}$ (tạo với hướng Bắc góc $60^\\circ$ về phía Đông) với vận tốc $15\\text{ hải lí/giờ}$ trong $2$ giờ thì đến đảo $B$. Sau đó tàu chuyển sang hướng $\\text{S}60^\\circ\\text{E}$ (tạo với hướng Nam góc $60^\\circ$ về phía Đông) với vận tốc $25\\text{ hải lí/giờ}$ trong $2$ giờ thì đến đảo $C$.[graph:{"kind":"geometry","xMin":0,"xMax":10,"yMin":0,"yMax":6,"geometry":{"segments":[{"x1":1.5,"y1":1.5,"x2":4.5,"y2":4.5,"arrow":true,"color":"#2563eb","label":"AB = 30"},{"x1":4.5,"y1":4.5,"x2":8.5,"y2":1.8,"arrow":true,"color":"#059669","label":"BC = 50"},{"x1":1.5,"y1":1.5,"x2":8.5,"y2":1.8,"dashed":true,"color":"#64748b","label":"AC"},{"x1":4.5,"y1":4.5,"x2":4.5,"y2":1.2,"dashed":true,"color":"#94a3b8"}],"angleArcs":[{"vertex":[4.5,4.5],"p1":[1.5,1.5],"p2":[8.5,1.8],"label":"120°","radius":20}],"points":[{"x":1.5,"y":1.5,"label":"A","dx":-10,"dy":12},{"x":4.5,"y":4.5,"label":"B","dx":-4,"dy":-10},{"x":8.5,"y":1.8,"label":"C","dx":6,"dy":12},{"x":4.5,"y":1.2,"label":"Nam","dx":6,"dy":4,"hideDot":true}]}}]Xét tính đúng, sai của các khẳng định sau:',
+      subOptions: [
+        { label: 'a', content: 'Quãng đường $AB = 30\\text{ hải lí}$, $BC = 50\\text{ hải lí}$ và $\\widehat{ABC} = 120^\\circ$.', isCorrect: true },
+        { label: 'b', content: 'Khoảng cách đường chim bay từ cảng $A$ đến đảo $C$ bằng $70\\text{ hải lí}$.', isCorrect: true },
+        { label: 'c', content: 'Diện tích vùng biển tam giác $ABC$ bằng $375\\sqrt{3}$ (hải lí vuông).', isCorrect: true },
+        { label: 'd', content: 'Bán kính đường tròn ngoại tiếp tam giác $ABC$ nhỏ hơn $35\\text{ hải lí}$.', isCorrect: false },
+      ],
+      explanation:
+        'a) Đúng: $AB = 15\\times 2 = 30$, $BC = 25\\times 2 = 50$. Tại $B$, tia $BA$ hợp với hướng Nam góc $60^\\circ$ (so le trong với hướng Bắc tại $A$) và $BC$ hợp với hướng Nam góc $60^\\circ$ về phía Đông, nên $\\widehat{ABC} = 60^\\circ + 60^\\circ = 120^\\circ$.\nb) Đúng: Định lí côsin: $AC = \\sqrt{30^2 + 50^2 - 2\\cdot 30\\cdot 50\\cdot \\cos 120^\\circ} = \\sqrt{4900} = 70\\text{ hải lí}$.\nc) Đúng: $S_{\\triangle ABC} = \\dfrac{1}{2}\\cdot 30\\cdot 50\\cdot \\sin 120^\\circ = 375\\sqrt{3}$.\nd) Sai: Theo định lí sin, $R = \\dfrac{AC}{2\\sin 120^\\circ} = \\dfrac{70}{\\sqrt{3}} = \\dfrac{70\\sqrt{3}}{3} \\approx 40{,}41 > 35$.',
+    },
+
+    // PHẦN III: 6 CÂU TRẢ LỜI NGẮN (2 TH + 2 VD + 2 VDC)
+    {
+      id: 'gk1-q17',
+      number: 17,
+      part: 3,
+      difficulty: 'THONG_HIEU',
+      points: 0.5,
+      topicRef: 'Chương I · Bài 2: Tập hợp và các phép toán trên tập hợp',
+      content:
+        'Cho hai tập hợp $A = [m - 1; m + 3]$ và $B = (-2; 5]$. Có bao nhiêu giá trị nguyên của tham số $m$ để $A \\subset B$?',
+      shortAnswer: '3',
+      explanation:
+        'Để $A \\subset B$ ta cần $\\begin{cases} -2 < m - 1 \\\\ m + 3 \\le 5 \\end{cases} \\iff \\begin{cases} m > -1 \\\\ m \\le 2 \\end{cases} \\iff -1 < m \\le 2$.\nVì $m \\in \\mathbb{Z}$ nên $m \\in \\{0; 1; 2\\}$. Vậy có $3$ giá trị nguyên của $m$.',
+    },
+    {
+      id: 'gk1-q18',
+      number: 18,
+      part: 3,
+      difficulty: 'THONG_HIEU',
+      points: 0.5,
+      topicRef: 'Chương III · Bài 6: Hệ thức lượng trong tam giác',
+      content:
+        'Cho tam giác $ABC$ có $AB = 5$, $AC = 8$ và $\\widehat{A} = 60^\\circ$. Tính độ dài cạnh $BC$.',
+      shortAnswer: '7',
+      explanation:
+        'Áp dụng định lí côsin trong $\\triangle ABC$:\n$$BC^2 = AB^2 + AC^2 - 2\\cdot AB\\cdot AC\\cdot \\cos 60^\\circ = 5^2 + 8^2 - 2\\cdot 5\\cdot 8\\cdot \\frac{1}{2} = 25 + 64 - 40 = 49.$$\nSuy ra $BC = 7$.',
+    },
+    {
+      id: 'gk1-q19',
+      number: 19,
+      part: 3,
+      difficulty: 'VAN_DUNG',
+      points: 0.5,
+      isRealWorld: true,
+      topicRef: 'Chương III · Bài 6: Hệ thức lượng trong tam giác',
+      content:
+        'Để đo chiều cao $CD$ của một ngọn tháp trên bãi đất bằng phẳng, người ta đặt giác kế tại hai vị trí $A$ và $B$ thẳng hàng với chân tháp $C$ và cách nhau $AB = 40\\text{ m}$ ($A$ ở xa chân tháp hơn $B$). Tại $A$ ngắm thấy đỉnh tháp $D$ dưới góc nâng $30^\\circ$, tại $B$ ngắm thấy đỉnh $D$ dưới góc nâng $60^\\circ$ (bỏ qua chiều cao giác kế). Tính chiều cao $CD$ của tháp (làm tròn đến hàng phần mười, đơn vị mét).[graph:{"kind":"geometry","xMin":0,"xMax":10,"yMin":0,"yMax":6,"geometry":{"polygons":[{"pts":[[1,1],[8.5,1],[8.5,4.8]]}],"segments":[{"x1":5.2,"y1":1,"x2":8.5,"y2":4.8,"color":"#2563eb"}],"rightAngles":[{"vertex":[8.5,1],"p1":[5.2,1],"p2":[8.5,4.8]}],"angleArcs":[{"vertex":[1,1],"p1":[8.5,1],"p2":[8.5,4.8],"label":"30°","radius":34},{"vertex":[5.2,1],"p1":[8.5,1],"p2":[8.5,4.8],"label":"60°","radius":22}],"points":[{"x":1,"y":1,"label":"A","dx":-10,"dy":14},{"x":5.2,"y":1,"label":"B","dx":-4,"dy":14},{"x":8.5,"y":1,"label":"C","dx":4,"dy":14},{"x":8.5,"y":4.8,"label":"D","dx":6,"dy":-4}],"texts":[{"x":3.1,"y":0.5,"text":"40 m"}]}}]',
+      shortAnswer: '34,6',
+      explanation:
+        'Ta có $\\widehat{DBC} = 60^\\circ$ là góc ngoài của $\\triangle ABD$ tại $B$, nên $\\widehat{ADB} = 60^\\circ - 30^\\circ = 30^\\circ$.\nSuy ra $\\triangle ABD$ cân tại $B$, do đó $BD = AB = 40\\text{ m}$.\nTrong tam giác vuông $BCD$ tại $C$: $CD = BD\\cdot \\sin 60^\\circ = 40\\cdot \\dfrac{\\sqrt{3}}{2} = 20\\sqrt{3} \\approx 34{,}6\\text{ m}$.',
+    },
+    {
+      id: 'gk1-q20',
+      number: 20,
+      part: 3,
+      difficulty: 'VAN_DUNG',
+      points: 0.5,
+      isRealWorld: true,
+      topicRef: 'Chương II · Bài 4: Hệ bất phương trình bậc nhất hai ẩn',
+      content:
+        'Một xưởng mộc sản xuất hai loại bàn học $X$ và $Y$. Để hoàn thành $1$ chiếc bàn loại $X$ cần $2$ giờ công thợ mộc và $1$ giờ sơn; để hoàn thành $1$ chiếc bàn loại $Y$ cần $1$ giờ công thợ mộc và $2$ giờ sơn. Mỗi ngày xưởng có tối đa $10$ giờ công thợ mộc và $11$ giờ sơn. Biết tiền lãi mỗi chiếc bàn loại $X$ là $300$ nghìn đồng, loại $Y$ là $400$ nghìn đồng. Tiền lãi lớn nhất mỗi ngày xưởng có thể thu được là bao nhiêu triệu đồng?',
+      shortAnswer: '2,5',
+      explanation:
+        'Gọi $x, y \\ge 0$ lần lượt là số bàn loại $X, Y$ sản xuất mỗi ngày:\n$$\\begin{cases} x \\ge 0,\\; y \\ge 0 \\\\ 2x + y \\le 10 \\\\ x + 2y \\le 11 \\end{cases}$$\nTiền lãi (triệu đồng): $F(x; y) = 0{,}3x + 0{,}4y$.\nMiền nghiệm là tứ giác có các đỉnh $O(0;0)$, $A(5;0)$, $B(3;4)$, $C(0; 5{,}5)$.\nTính $F$ tại các đỉnh: $F(0;0)=0$; $F(5;0)=1{,}5$; $F(3;4)=0{,}3(3)+0{,}4(4)=2{,}5$; $F(0;5{,}5)=2{,}2$.\nVậy tiền lãi lớn nhất là $2{,}5$ triệu đồng.',
+    },
+    {
+      id: 'gk1-q21',
+      number: 21,
+      part: 3,
+      difficulty: 'VAN_DUNG_CAO',
+      points: 0.5,
+      topicRef: 'Chương III · Bài 6: Hệ thức lượng trong tam giác',
+      content:
+        'Cho tam giác $ABC$ có độ dài ba cạnh $a, b, c$ thỏa mãn $a^2 + b^2 + c^2 = 36$ và diện tích bằng $S$. Tìm giá trị lớn nhất của $S^2$ (bình phương diện tích tam giác $ABC$).',
+      shortAnswer: '27',
+      explanation:
+        'Áp dụng định lí côsin và $S = \\dfrac{1}{2}ab\\sin C$, ta có $a^2 + b^2 - c^2 = 2ab\\cos C = 4S\\cot C$.\nCộng ba đẳng thức tương tự: $a^2 + b^2 + c^2 = 4S(\\cot A + \\cot B + \\cot C)$.\nMà trong tam giác $ABC$ luôn có $\\cot A\\cot B + \\cot B\\cot C + \\cot C\\cot A = 1$, nên:\n$$(\\cot A + \\cot B + \\cot C)^2 \\ge 3(\\cot A\\cot B + \\cot B\\cot C + \\cot C\\cot A) = 3 \\implies \\cot A + \\cot B + \\cot C \\ge \\sqrt{3}.$$\nSuy ra $S = \\dfrac{36}{4(\\cot A + \\cot B + \\cot C)} \\le \\dfrac{9}{\\sqrt{3}} = 3\\sqrt{3} \\implies S^2 \\le 27$.\nDấu bằng xảy ra khi $\\triangle ABC$ đều có cạnh $a = b = c = 2\\sqrt{3}$. Vậy $S^2_{\\max} = 27$.',
+    },
+    {
+      id: 'gk1-q22',
+      number: 22,
+      part: 3,
+      difficulty: 'VAN_DUNG_CAO',
+      points: 0.5,
+      isRealWorld: true,
+      topicRef: 'Chương II · Bài 4: Tối ưu nguyên trên miền nghiệm hệ BPT',
+      content:
+        'Một xưởng thủ công sản xuất hai loại giỏ tre $A$ và $B$ (sản phẩm hoàn chỉnh đếm theo chiếc nguyên, $x, y \\in \\mathbb{N}$). Mỗi giỏ loại $A$ cần $2$ giờ đan và $1$ giờ sơn, lãi $50$ nghìn đồng; mỗi giỏ loại $B$ cần $1$ giờ đan và $2$ giờ sơn, lãi $40$ nghìn đồng. Mỗi ngày xưởng có tối đa $10$ giờ đan và $9$ giờ sơn. Tiền lãi lớn nhất mỗi ngày xưởng có thể thu được bằng bao nhiêu nghìn đồng?',
+      shortAnswer: '280',
+      explanation:
+        'Gọi $x, y \\in \\mathbb{N}$ là số giỏ loại $A, B$ sản xuất mỗi ngày. Ta có hệ điều kiện:\n$$\\begin{cases} x, y \\in \\mathbb{N} \\\\ 2x + y \\le 10 \\\\ x + 2y \\le 9 \\end{cases}$$\nTiền lãi (nghìn đồng): $F(x; y) = 50x + 40y$.\nTrên tập số thực, giao điểm hai đường thẳng $2x + y = 10$ và $x + 2y = 9$ là $\\left(\\dfrac{11}{3}; \\dfrac{8}{3}\\right) \\approx (3{,}67; 2{,}67)$ không phải cặp số nguyên.\nXét các điểm nguyên $(x; y) \\in \\mathbb{N}^2$ sát biên miền nghiệm:\n- $x = 3 \\implies y \\le 3$: $F(3; 3) = 50(3) + 40(3) = 270$.\n- $x = 4 \\implies y \\le 2$: $F(4; 2) = 50(4) + 40(2) = 280$.\n- $x = 5 \\implies y = 0$: $F(5; 0) = 250$.\n- $x \\le 2 \\implies y \\le 4$: $F(2; 3) = 220$, $F(1; 4) = 210$.\nVậy tiền lãi lớn nhất với số giỏ nguyên chiếc là $280$ nghìn đồng (khi làm $4$ giỏ $A$ và $2$ giỏ $B$).',
+    },
+  ],
+};

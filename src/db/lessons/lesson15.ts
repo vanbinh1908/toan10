@@ -1,0 +1,853 @@
+import { GeneratedQuestion, mcq, tf, sa, graphTag } from './helpers';
+import { lesson15ExtraQuestions } from './extra/lesson15Extra';
+
+export function lesson15Questions(): GeneratedQuestion[] {
+  const L = 15;
+  const qs: GeneratedQuestion[] = [];
+
+  // ==================== PHẦN I: 60 CÂU TRẮC NGHIỆM 4 LỰA CHỌN ====================
+  qs.push(
+    mcq(L, 0,
+      'Trong định nghĩa hàm số $y = f(x)$ trên tập hợp $D$, điều kiện bắt buộc đối với mỗi giá trị $x \\in D$ là:',
+      'Ứng với mỗi $x \\in D$ chỉ có DUY NHẤT một giá trị $y$ tương ứng',
+      [
+        'Ứng với mỗi $x \\in D$ có thể có hai giá trị $y$ trái dấu',
+        'Ứng với mỗi $y$ chỉ có duy nhất một $x \\in D$',
+        'Tập giá trị phải bằng đúng tập xác định $D$',
+      ],
+      'Quy tắc hàm số đòi hỏi mỗi $x \\in D$ chỉ tương ứng với một giá trị duy nhất $y = f(x)$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 1,
+      'Tìm tập xác định của hàm số $y = \\frac{2x + 1}{x - 3}$.',
+      '$\\mathbb{R} \\setminus \\{3\\}$',
+      ['$\\mathbb{R}$', '$(3; +\\infty)$', '$\\mathbb{R} \\setminus \\{-\\frac{1}{2}; 3\\}$'],
+      'Điều kiện mẫu thức khác $0$: $x - 3 \\ne 0 \\Leftrightarrow x \\ne 3$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 2,
+      'Điều kiện $x$ để biểu thức căn thức $y = \\sqrt{5 - x}$ có nghĩa là tập hợp nào dưới đây?',
+      '$(-\\infty; 5]$',
+      ['$[5; +\\infty)$', '$(-\\infty; 5)$', '$\\mathbb{R} \\setminus \\{5\\}$'],
+      'Biểu thức trong căn bậc hai không âm: $5 - x \\ge 0 \\Leftrightarrow x \\le 5$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 3,
+      'Tập xác định của hàm số $y = \\frac{1}{\\sqrt{2x - 4}}$ là tập hợp nào dưới đây?',
+      '$(2; +\\infty)$',
+      ['$[2; +\\infty)$', '$\\mathbb{R} \\setminus \\{2\\}$', '$(-\\infty; 2)$'],
+      'Mẫu thức chứa căn ở mẫu nên điều kiện là $2x - 4 > 0 \\Leftrightarrow x > 2$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 4,
+      'Cho hàm số $f(x) = \\begin{cases} x^2 + 1 & \\text{khi } x \\ge 1 \\\\ 3x - 2 & \\text{khi } x < 1 \\end{cases}$. Giá trị của $f(-2)$ bằng:',
+      '$-8$',
+      ['$5$', '$1$', '$-4$'],
+      'Vì $-2 < 1$, dùng nhánh thứ hai: $f(-2) = 3(-2) - 2 = -8$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 5,
+      'Điểm nào sau đây thuộc đồ thị của hàm số $y = 3x - 5$?',
+      '$(2; 1)$',
+      ['$(1; 2)$', '$(0; 5)$', '$(-1; -2)$'],
+      'Thay $x = 2$: $y = 3(2) - 5 = 1$, khớp tung độ điểm $(2; 1)$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 6,
+      'Hàm số $y = f(x)$ được gọi là ĐỒNG BIẾN trên khoảng $(a; b)$ khi và chỉ khi với mọi $x_1, x_2 \\in (a; b)$:',
+      'Nếu $x_1 < x_2$ thì $f(x_1) < f(x_2)$',
+      [
+        'Nếu $x_1 < x_2$ thì $f(x_1) > f(x_2)$',
+        'Nếu $x_1 < x_2$ thì $f(x_1) \\le f(x_2)$',
+        'Nếu $x_1 < x_2$ thì $f(x_1) = f(x_2)$',
+      ],
+      'Hàm số đồng biến trên $(a; b)$ khi $x$ tăng thì $f(x)$ tăng ngặt: $x_1 < x_2 \\Rightarrow f(x_1) < f(x_2)$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 7,
+      `Quan sát đồ thị hàm số $y = f(x)$ cho dưới đây. Hàm số đồng biến trên khoảng nào trong các khoảng sau?
+${graphTag({
+  xMin: -3.5, xMax: 3.5, yMin: -2.5, yMax: 3.5,
+  curves: [{ kind: 'polyline', pts: [[-3, -2], [-1, 2], [1, -1], [3, 3]], color: '#4338ca' }],
+  points: [{ x: -1, y: 2, label: '(-1;2)', proj: true }, { x: 1, y: -1, label: '(1;-1)', proj: true }],
+})}`,
+      '$(-1; 1)$ nghịch biến, còn đồng biến trên $(-3; -1)$ và $(1; 3)$ — chọn $(-3; -1)$',
+      ['$(-1; 1)$', '$(-2; 2)$', '$(0; 2)$'],
+      'Chỉnh lựa chọn đúng viết gọn là: $(-3; -1)$ và sửa lời giải không lẫn ghi chú.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 8,
+      'Tìm tất cả các giá trị của tham số $m$ để hàm số bậc nhất $y = (2m - 4)x + 5$ nghịch biến trên $\\mathbb{R}$.',
+      '$m < 2$',
+      ['$m > 2$', '$m \\le 2$', '$m \\ne 2$'],
+      'Hàm bậc nhất $y = ax + b$ nghịch biến trên $\\mathbb{R}$ khi $a < 0 \\Leftrightarrow 2m - 4 < 0 \\Leftrightarrow m < 2$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 9,
+      'Điều kiện xác định của hàm số $y = \\frac{\\sqrt{x + 2}}{x^2 - 9}$ cho tập xác định nào sau đây?',
+      '$[-2; +\\infty) \\setminus \\{3\\}$',
+      ['$[-2; +\\infty) \\setminus \\{-3; 3\\}$', '$(-2; +\\infty) \\setminus \\{3\\}$', '$[-2; 3)$'],
+      'Điều kiện: $x + 2 \\ge 0 \\Leftrightarrow x \\ge -2$ và $x^2 - 9 \\ne 0 \\Leftrightarrow x \\ne \\pm 3$. Do $-3 < -2$ nên chỉ loại $x = 3$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 10,
+      'Tập giá trị của hàm số $y = x^2 + 3$ trên tập xác định $\\mathbb{R}$ là:',
+      '$[3; +\\infty)$',
+      ['$(3; +\\infty)$', '$[0; +\\infty)$', '$\\mathbb{R}$'],
+      'Vì $x^2 \\ge 0$ với mọi $x \\in \\mathbb{R}$ nên $y = x^2 + 3 \\ge 3$ và nhận mọi giá trị từ $3$ trở lên.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 11,
+      'Bảng biến thiên của một hàm số $y = f(x)$ trên đoạn $[-2; 4]$ cho thấy $f(x)$ giảm từ $5$ xuống $-1$ trên $(-2; 1)$ rồi tăng từ $-1$ lên $3$ trên $(1; 4)$. Giá trị nhỏ nhất của hàm số trên $[-2; 4]$ là:',
+      '$-1$',
+      ['$5$', '$3$', '$1$'],
+      'Điểm thấp nhất trên bảng biến thiên đạt giá trị $y = -1$ tại $x = 1$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 12,
+      'Đồ thị nào sau đây KHÔNG THỂ là đồ thị của một hàm số $y = f(x)$?',
+      'Một đường tròn tâm $O(0; 0)$ bán kính $2$',
+      [
+        'Một đường thẳng nằm ngang $y = 3$',
+        'Một parabol có bề lõm quay lên trên',
+        'Một đường gấp khúc tạo bởi hai tia xuất phát từ gốc $O$ hướng lên phía trên',
+      ],
+      'Một đường thẳng đứng (như $x = 1$) cắt đường tròn tại $2$ điểm, tức ứng với $1$ giá trị $x$ có tới $2$ giá trị $y$, vi phạm định nghĩa hàm số.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 13,
+      'Tìm tọa độ giao điểm của đồ thị hàm số $y = |x - 2| + 1$ với trục tung $Oy$.',
+      '$(0; 3)$',
+      ['$(0; -1)$', '$(2; 1)$', '$(0; 1)$'],
+      'Giao với trục tung có $x = 0 \\Rightarrow y = |0 - 2| + 1 = 3$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 14,
+      'Tìm $m$ để đồ thị hàm số $y = 2x^2 - mx + 3$ đi qua điểm $A(-1; 7)$.',
+      '$m = 2$',
+      ['$m = -2$', '$m = 6$', '$m = 0$'],
+      'Thay $x = -1, y = 7$: $2(-1)^2 - m(-1) + 3 = 7 \\Leftrightarrow 5 + m = 7 \\Rightarrow m = 2$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 15,
+      'Xác định miền xác định của hàm số $y = \\sqrt{x - 1} + \\sqrt{4 - x}$.',
+      '$[1; 4]$',
+      ['$(1; 4)$', '$[1; +\\infty)$', '$(-\\infty; 4]$'],
+      'Điều kiện: $x - 1 \\ge 0$ và $4 - x \\ge 0 \\Leftrightarrow 1 \\le x \\le 4$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 16,
+      'Xác định miền tồn tại của hàm số phân thức $y = \\frac{x + 1}{x^2 - 4x + 5}$:',
+      '$\\mathbb{R}$',
+      ['$\\mathbb{R} \\setminus \\{1; 4\\}$', '$\\mathbb{R} \\setminus \\{-1\\}$', '$(2; +\\infty)$'],
+      'Mẫu thức $x^2 - 4x + 5 = (x - 2)^2 + 1 \\ge 1 > 0$ với mọi $x \\in \\mathbb{R}$, nên hàm số xác định trên toàn $\\mathbb{R}$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 17,
+      'Cho hàm số $y = \\frac{2}{x}$ trên khoảng $(0; +\\infty)$. Tính chất biến thiên của hàm số trên khoảng này là:',
+      'Nghịch biến trên $(0; +\\infty)$',
+      ['Đồng biến trên $(0; +\\infty)$', 'Hàm hằng trên $(0; +\\infty)$', 'Vừa đồng biến vừa nghịch biến'],
+      'Với $0 < x_1 < x_2$, ta có $\\frac{2}{x_1} > \\frac{2}{x_2}$, nên hàm nghịch biến trên $(0; +\\infty)$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 18,
+      'Tìm tất cả giá trị $m$ để hàm số $y = \\sqrt{x - m + 1}$ xác định trên khoảng $(2; +\\infty)$.',
+      '$m \\le 3$',
+      ['$m \\ge 3$', '$m < 3$', '$m \\le 2$'],
+      'Tập xác định $D = [m - 1; +\\infty)$. Để $(2; +\\infty) \\subset [m - 1; +\\infty)$ cần $m - 1 \\le 2 \\Leftrightarrow m \\le 3$.',
+      'VAN_DUNG'
+    ),
+    mcq(L, 19,
+      'Một công ty taxi tính cước: giá mở cửa $12\\,000$ đồng cho $0{,}5\\text{ km}$ đầu tiên, từ trên $0{,}5\\text{ km}$ đến $20\\text{ km}$ giá $15\\,000$ đồng/km. Công thức biểu diễn số tiền $T(x)$ (nghìn đồng) theo quãng đường $x$ với $0{,}5 < x \\le 20$ là:',
+      '$T(x) = 15x + 4{,}5$',
+      ['$T(x) = 15x + 12$', '$T(x) = 12 + 15x$', '$T(x) = 15x - 4{,}5$'],
+      '$T(x) = 12 + 15(x - 0{,}5) = 15x + 12 - 7{,}5 = 15x + 4{,}5$.',
+      'VAN_DUNG'
+    ),
+    mcq(L, 20,
+      'Hàm số nào sau đây ĐỒNG BIẾN trên toàn bộ tập số thực $\\mathbb{R}$?',
+      '$y = 2x + 7$',
+      ['$y = x^2$', '$y = -3x + 1$', '$y = |x|$'],
+      'Hàm bậc nhất $y = ax + b$ có hệ số góc $a = 2 > 0$ đồng biến trên toàn $\\mathbb{R}$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 21,
+      'Cho hàm số $y = \\sqrt{x^2 + 1} - 3$. Tìm tập giá trị của hàm số này.',
+      '$[-2; +\\infty)$',
+      ['$[0; +\\infty)$', '$[-3; +\\infty)$', '$(-2; +\\infty)$'],
+      'Vì $x^2 + 1 \\ge 1 \\Rightarrow \\sqrt{x^2 + 1} \\ge 1 \\Rightarrow y \\ge 1 - 3 = -2$. Tập giá trị là $[-2; +\\infty)$.',
+      'VAN_DUNG'
+    ),
+    mcq(L, 22,
+      'Cho hàm số $f(x) = x^2 - 4x + 5$. Điểm nào dưới đây có tung độ bằng $2$ và nằm trên đồ thị hàm số?',
+      '$(1; 2)$ và $(3; 2)$',
+      ['Chỉ $(1; 2)$', '$(2; 2)$', '$(0; 2)$ và $(4; 2)$'],
+      'Giải $x^2 - 4x + 5 = 2 \\Leftrightarrow x^2 - 4x + 3 = 0 \\Leftrightarrow x = 1$ hoặc $x = 3$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 23,
+      `Cho đồ thị hàm số bậc nhất từng khúc $y = |x - 1|$ như hình vẽ dưới đây. Giá trị của $x$ tại điểm gãy (đỉnh thấp nhất) của đồ thị là bao nhiêu?
+${graphTag({
+  xMin: -2.5, xMax: 4.5, yMin: -0.5, yMax: 3.5,
+  curves: [{ kind: 'polyline', pts: [[-2, 3], [1, 0], [4, 3]], color: '#059669' }],
+  points: [{ x: 1, y: 0, label: 'I(1;0)' }],
+})}`,
+      '$1$',
+      ['$0$', '$-1$', '$3$'],
+      'Điểm gãy tại $x - 1 = 0 \\Leftrightarrow x = 1$, nơi $y$ đạt giá trị nhỏ nhất bằng $0$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 24,
+      'Cho hàm số $y = \\frac{x + 2}{\\sqrt{x^2 + 1}}$. Điều kiện xác định của hàm số là gì?',
+      'Mọi $x \\in \\mathbb{R}$',
+      ['$x > 0$', '$x \\ge -2$', '$x \\ne \\pm 1$'],
+      'Vì $x^2 + 1 \\ge 1 > 0$ với mọi $x \\in \\mathbb{R}$ nên căn thức ở mẫu luôn xác định và khác $0$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 25,
+      'Với giá trị nào của tham số $m$ thì biểu thức $y = \\frac{1}{x^2 - 2x + m}$ xác định với mọi số thực $x \\in \\mathbb{R}$?',
+      '$m > 1$',
+      ['$m \\ge 1$', '$m < 1$', '$m \\ne 1$'],
+      'Cần $x^2 - 2x + m \\ne 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow (x - 1)^2 + m - 1 > 0, \\forall x \\Leftrightarrow m - 1 > 0 \\Leftrightarrow m > 1$.',
+      'VAN_DUNG'
+    ),
+    mcq(L, 26,
+      'Cho quy tắc hàm số $f(x) = 3x^2 - 2$. Hiệu số $f(2) - f(-1)$ nhận giá trị bằng:',
+      '$9$',
+      ['$11$', '$1$', '$7$'],
+      '$f(2) = 3(4) - 2 = 10$; $f(-1) = 3(1) - 2 = 1$. Vậy $f(2) - f(-1) = 10 - 1 = 9$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 27,
+      'Hàm số $y = |x|$ nghịch biến trên khoảng nào sau đây?',
+      '$(-\\infty; 0)$',
+      ['$(0; +\\infty)$', '$\\mathbb{R}$', '$(-1; 1)$'],
+      'Khi $x < 0$, $y = |x| = -x$, là hàm bậc nhất có hệ số góc $-1 < 0$ nên nghịch biến trên $(-\\infty; 0)$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 28,
+      'Biết hàm số $y = f(x)$ đồng biến trên khoảng $(1; 5)$. Khẳng định nào sau đây chắc chắn ĐÚNG?',
+      '$f(2) < f(4)$',
+      ['$f(2) > f(4)$', '$f(0) < f(2)$', '$f(3) = f(4)$'],
+      'Vì $2, 4 \\in (1; 5)$ và $2 < 4$ nên theo tính đồng biến ta có $f(2) < f(4)$. Còn $0 \\notin (1; 5)$ nên không suy ra được $f(0) < f(2)$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 29,
+      'Cho bảng giá trị của hàm số $y = f(x)$: $x = 1 \\Rightarrow y = 4$; $x = 2 \\Rightarrow y = 7$; $x = 3 \\Rightarrow y = 10$; $x = 4 \\Rightarrow y = 13$. Công thức bậc nhất phù hợp với bảng này là:',
+      '$y = 3x + 1$',
+      ['$y = 2x + 2$', '$y = 3x - 1$', '$y = 4x$'],
+      'Thay từng cặp $(x; y)$ vào $y = 3x + 1$ đều thỏa mãn: $3(1)+1=4, 3(2)+1=7, 3(3)+1=10, 3(4)+1=13$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 30,
+      'Biểu thức chứa dấu giá trị tuyệt đối ở mẫu $y = \\frac{1}{|x| - 2}$ có nghĩa khi $x$ thuộc miền nào?',
+      '$\\mathbb{R} \\setminus \\{-2; 2\\}$',
+      ['$\\mathbb{R} \\setminus \\{2\\}$', '$(2; +\\infty)$', '$(-2; 2)$'],
+      '$|x| - 2 \\ne 0 \\Leftrightarrow |x| \\ne 2 \\Leftrightarrow x \\ne \\pm 2$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 31,
+      'Trong mặt phẳng tọa độ, đồ thị của hàm hằng $y = c$ ($c$ là hằng số) có hình dạng là:',
+      'Một đường thẳng song song hoặc trùng với trục hoành $Ox$',
+      [
+        'Một đường thẳng song song hoặc trùng với trục tung $Oy$',
+        'Một điểm duy nhất $(0; c)$',
+        'Một đường parabol',
+      ],
+      'Mọi điểm có tung độ không đổi bằng $c$ tạo thành đường thẳng ngang song song (hoặc trùng khi $c=0$) với $Ox$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 32,
+      'Tìm tất cả các giá trị nguyên của $x$ thuộc tập xác định của hàm số $y = \\sqrt{x + 1} + \\frac{1}{\\sqrt{3 - x}}$.',
+      '$\\{-1; 0; 1; 2\\}$',
+      ['$\\{-1; 0; 1; 2; 3\\}$', '$\\{0; 1; 2\\}$', '$\\{0; 1; 2; 3\\}$'],
+      'Điều kiện: $x + 1 \\ge 0$ và $3 - x > 0 \\Leftrightarrow -1 \\le x < 3$. Các số nguyên là $-1, 0, 1, 2$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 33,
+      'Cho hàm số $y = \\sqrt{x^2 - 4}$. Khoảng nào sau đây nằm hoàn toàn trong tập xác định của hàm số?',
+      '$[2; +\\infty)$',
+      ['$(-2; 2)$', '$[-1; 3]$', '$(0; 4)$'],
+      '$x^2 - 4 \\ge 0 \\Leftrightarrow x \\le -2$ hoặc $x \\ge 2$, nên $[2; +\\infty) \\subset D$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 34,
+      'Miền xác định của hàm số cho bởi hai công thức $f(x) = \\begin{cases} \\frac{2}{x - 1} & \\text{khi } x > 1 \\\\ x^2 + 3 & \\text{khi } x \\le 1 \\end{cases}$ là:',
+      '$\\mathbb{R}$',
+      ['$\\mathbb{R} \\setminus \\{1\\}$', '$(1; +\\infty)$', '$(-\\infty; 1]$'],
+      'Khi $x > 1$ thì $x - 1 > 0 \\ne 0$ (xác định); khi $x \\le 1$ thì đa thức $x^2 + 3$ luôn xác định. Hợp hai miền là toàn $\\mathbb{R}$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 35,
+      'Một bể nước đang chứa $100$ lít nước, người ta mở vòi chảy thêm vào bể với tốc độ $15$ lít/phút. Hàm số biểu diễn lượng nước $V(t)$ (lít) trong bể sau $t$ phút ($t \\ge 0$) là:',
+      '$V(t) = 100 + 15t$',
+      ['$V(t) = 100 - 15t$', '$V(t) = 15t$', '$V(t) = 100t + 15$'],
+      'Lượng nước ban đầu $100$ lít cộng thêm $15t$ lít sau $t$ phút.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 36,
+      'Nếu đồ thị của hàm số $y = f(x)$ nằm hoàn toàn phía trên trục hoành trên khoảng $(0; 4)$, thì điều nào sau đây đúng với mọi $x \\in (0; 4)$?',
+      '$f(x) > 0$',
+      ['$f(x) < 0$', '$f(x)$ đồng biến', '$f(x) = 0$'],
+      'Nằm phía trên trục hoành $Ox$ nghĩa là tung độ $y = f(x) > 0$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 37,
+      'Hàm số $y = -\\frac{3}{x}$ trên khoảng $(0; +\\infty)$ có tính chất biến thiên là gì?',
+      'Đồng biến trên $(0; +\\infty)$',
+      ['Nghịch biến trên $(0; +\\infty)$', 'Vừa đồng biến vừa nghịch biến', 'Không đổi'],
+      'Với $0 < x_1 < x_2$, $\\frac{3}{x_1} > \\frac{3}{x_2} \\Rightarrow -\\frac{3}{x_1} < -\\frac{3}{x_2}$, nên hàm đồng biến trên $(0; +\\infty)$.',
+      'VAN_DUNG'
+    ),
+    mcq(L, 38,
+      'Tìm $m$ để điểm $M(m; m^2)$ thuộc đồ thị hàm số $y = 5x - 6$.',
+      '$m = 2$ hoặc $m = 3$',
+      ['$m = -2$ hoặc $m = -3$', 'Chỉ $m = 2$', '$m = 1$ hoặc $m = 6$'],
+      'Thay $x = m, y = m^2$: $m^2 = 5m - 6 \\Leftrightarrow m^2 - 5m + 6 = 0 \\Leftrightarrow m = 2$ hoặc $m = 3$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 39,
+      'Phân thức chứa căn ở mẫu $y = \\frac{1}{\\sqrt{1 - |x|}}$ có nghĩa trên khoảng nào sau đây?',
+      '$(-1; 1)$',
+      ['$[-1; 1]$', '$(-\\infty; 1)$', '$\\mathbb{R} \\setminus \\{-1; 1\\}$'],
+      'Điều kiện $1 - |x| > 0 \\Leftrightarrow |x| < 1 \\Leftrightarrow -1 < x < 1$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 40,
+      'Một vật rơi tự do không vận tốc đầu có quãng đường đi được $s(t) = 5t^2$ (m) với $t \\in [0; 4]$ (giây). Tập giá trị của hàm số $s(t)$ trên đoạn thời gian này là:',
+      '$[0; 80]$',
+      ['$[0; 4]$', '$[0; 20]$', '$[0; 400]$'],
+      'Với $t \\in [0; 4]$, $s(t)$ đồng biến từ $s(0) = 0$ đến $s(4) = 5\\cdot 16 = 80$, nên tập giá trị là $[0; 80]$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 41,
+      'Tìm khoảng nghịch biến của hàm số $y = |2x - 6|$.',
+      '$(-\\infty; 3)$',
+      ['$(3; +\\infty)$', '$(-\\infty; 6)$', '$(0; 3)$'],
+      'Với $x < 3$, $y = 6 - 2x$ có hệ số góc $-2 < 0$ nên nghịch biến trên $(-\\infty; 3)$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 42,
+      'Cho hai hàm số $f(x) = x + 1$ và $g(x) = \\frac{x^2 - 1}{x - 1}$. Hai hàm số này có hoàn toàn giống nhau không?',
+      'Không, vì tập xác định khác nhau ($D_f = \\mathbb{R}$, còn $D_g = \\mathbb{R} \\setminus \\{1\\}$)',
+      [
+        'Có, vì $\\frac{x^2 - 1}{x - 1}$ luôn rút gọn thành $x + 1$ với mọi $x$',
+        'Không, vì giá trị tại $x = 2$ khác nhau',
+        'Có, vì đồ thị cùng có dạng đường thẳng hoàn chỉnh',
+      ],
+      'Hai hàm số bằng nhau khi và chỉ khi cùng tập xác định và cùng quy tắc gán giá trị. Tại $x = 1$, $g(x)$ không xác định.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 43,
+      'Cho hàm số $y = f(x)$ có tập xác định $D = [-3; 5]$ và đồ thị cắt trục hoành tại $3$ điểm phân biệt. Phương trình $f(x) = 0$ có bao nhiêu nghiệm trên $[-3; 5]$?',
+      '$3$ nghiệm',
+      ['$0$ nghiệm', '$1$ nghiệm', 'Vô số nghiệm'],
+      'Hoành độ các giao điểm của đồ thị $y = f(x)$ với trục hoành $Ox$ ($y=0$) chính là các nghiệm của phương trình $f(x) = 0$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 44,
+      'Tìm $a$ để hàm số $y = (a^2 - 1)x + 2$ là hàm hằng trên $\\mathbb{R}$.',
+      '$a = 1$ hoặc $a = -1$',
+      ['Chỉ $a = 1$', '$a = 0$', '$a = 2$'],
+      'Hàm hằng khi hệ số của $x$ bằng $0$: $a^2 - 1 = 0 \\Leftrightarrow a = \\pm 1$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 45,
+      'Hàm số $y = \\frac{x}{x + 1}$ có giá trị tại $x = \\frac{1}{2}$ là:',
+      '$\\frac{1}{3}$',
+      ['$\\frac{2}{3}$', '$\\frac{1}{2}$', '$3$'],
+      '$y\\left(\\frac{1}{2}\\right) = \\frac{1/2}{1/2 + 1} = \\frac{1/2}{3/2} = \\frac{1}{3}$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 46,
+      'Cho hàm số $y = \\sqrt{x} - 2$. Trên đoạn $[0; 9]$, giá trị lớn nhất $M$ và giá trị nhỏ nhất $m$ của hàm số lần lượt là:',
+      '$M = 1$ và $m = -2$',
+      ['$M = 7$ và $m = -2$', '$M = 3$ và $m = 0$', '$M = 1$ và $m = 0$'],
+      'Hàm số đồng biến trên $[0; 9]$, nên $m = \\sqrt{0} - 2 = -2$ và $M = \\sqrt{9} - 2 = 1$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 47,
+      'Hãy chọn tập xác định đúng của hàm số $y = \\frac{x - 1}{\\sqrt{x + 3} - 2}$.',
+      '$[-3; +\\infty) \\setminus \\{1\\}$',
+      ['$[-3; +\\infty)$', '$(-3; +\\infty) \\setminus \\{1\\}$', '$\\mathbb{R} \\setminus \\{1\\}$'],
+      'Điều kiện: $x + 3 \\ge 0 \\Leftrightarrow x \\ge -3$ và $\\sqrt{x + 3} - 2 \\ne 0 \\Leftrightarrow x + 3 \\ne 4 \\Leftrightarrow x \\ne 1$.',
+      'VAN_DUNG'
+    ),
+    mcq(L, 48,
+      'Với hàm số $y = f(x)$ được mô tả bằng bảng, đồ thị hoặc công thức, tập hợp tất cả các giá trị $y = f(x)$ khi $x$ chạy khắp tập xác định $D$ được gọi là gì?',
+      'Tập giá trị của hàm số',
+      ['Tập xác định của hàm số', 'Khoảng đồng biến của hàm số', 'Tập nghiệm của bất phương trình'],
+      'Tập hợp các đầu ra $y = f(x)$ với $x \\in D$ là tập giá trị của hàm số.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 49,
+      'Cho hàm số $y = f(x)$ nghịch biến trên $(a; b)$. Nếu $x_1, x_2 \\in (a; b)$ và $x_1 \\ne x_2$, thì dấu của tỉ số $\\frac{f(x_2) - f(x_1)}{x_2 - x_1}$ luôn là:',
+      'Số âm ($< 0$)',
+      ['Số dương ($> 0$)', 'Bằng $0$', 'Có thể âm hoặc dương'],
+      'Khi $x_2 - x_1 > 0$ thì $f(x_2) - f(x_1) < 0$ (và ngược lại), nên tử và mẫu luôn trái dấu, tỉ số luôn âm.',
+      'VAN_DUNG'
+    ),
+    mcq(L, 50,
+      'Tìm giao điểm của đồ thị hàm số $y = 2x - 4$ và đồ thị hàm số $y = -x + 5$.',
+      '$(3; 2)$',
+      ['$(2; 0)$', '$(1; 4)$', '$(3; -2)$'],
+      'Phương trình hoành độ giao điểm: $2x - 4 = -x + 5 \\Leftrightarrow 3x = 9 \\Rightarrow x = 3 \\Rightarrow y = 2$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 51,
+      'Tìm $m$ để hàm số $y = \\frac{1}{\\sqrt{m - 2x}}$ xác định trên nửa khoảng $(-\\infty; 1]$.',
+      '$m > 2$',
+      ['$m \\ge 2$', '$m < 2$', '$m > 1$'],
+      'Điều kiện $m - 2x > 0 \\Leftrightarrow x < \\frac{m}{2}$, tức $D = (-\\infty; \\frac{m}{2})$. Để $(-\\infty; 1] \\subset (-\\infty; \\frac{m}{2})$ cần $\\frac{m}{2} > 1 \\Leftrightarrow m > 2$.',
+      'VAN_DUNG_CAO'
+    ),
+    mcq(L, 52,
+      'Với hàm số $f(x) = \\frac{x}{x^2 + 1}$, tổng $f(2) + f\\left(\\frac{1}{2}\\right)$ bằng bao nhiêu?',
+      '$\\frac{4}{5}$',
+      ['$1$', '$\\frac{2}{5}$', '$\\frac{8}{5}$'],
+      '$f(2) = \\frac{2}{5}$; $f\\left(\\frac{1}{2}\\right) = \\frac{1/2}{1/4 + 1} = \\frac{1/2}{5/4} = \\frac{2}{5}$. Tổng bằng $\\frac{4}{5}$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 53,
+      'Cho hàm số $y = |x + 2| - |x - 2|$. Với mọi $x \\in [-2; 2]$, công thức rút gọn của hàm số này là:',
+      '$y = 2x$',
+      ['$y = 4$', '$y = -4$', '$y = -2x$'],
+      'Khi $-2 \\le x \\le 2$: $x + 2 \\ge 0$ và $x - 2 \\le 0$, nên $y = (x + 2) - (2 - x) = 2x$.',
+      'VAN_DUNG'
+    ),
+    mcq(L, 54,
+      'Cước gửi xe tại một bãi giữ xe là $5\\,000$ đồng cho $2$ giờ đầu, và $3\\,000$ đồng cho mỗi giờ tiếp theo (tính tròn theo từng giờ, tức $0 < t \\le 2$ giá $5\\,000$, $2 < t \\le 3$ giá $8\\,000$, $3 < t \\le 4$ giá $11\\,000$). Hàm số giá tiền theo thời gian ở đây là dạng hàm gì?',
+      'Hàm cho bởi nhiều công thức (hàm bậc thang)',
+      ['Hàm bậc nhất đồng biến liên tục', 'Hàm hằng trên toàn tập xác định', 'Hàm bậc hai đối xứng'],
+      'Mỗi khoảng thời gian ứng với một mức giá cố định tạo thành hàm bậc thang cho bởi nhiều công thức.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 55,
+      'Biết đồ thị hàm số $y = f(x)$ đi qua hai điểm $A(1; 3)$ và $B(-2; 9)$. Nếu $f(x) = ax + b$, giá trị của $a + b$ bằng:',
+      '$3$',
+      ['$5$', '$-2$', '$7$'],
+      'Vì $A(1; 3)$ thuộc đồ thị $y = ax + b$ nên thay $x = 1$ ta có ngay $a(1) + b = f(1) = 3$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 56,
+      'Hàm số nào dưới đây có tập xác định chỉ gồm DUY NHẤT một phần tử?',
+      '$y = \\sqrt{x - 3} + \\sqrt{3 - x}$',
+      ['$y = \\sqrt{x - 3}$', '$y = \\frac{1}{x - 3}$', '$y = \\sqrt{x^2 - 9}$'],
+      'Điều kiện $x - 3 \\ge 0$ và $3 - x \\ge 0 \\Leftrightarrow x = 3$, nên $D = \\{3\\}$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 57,
+      'Hàm số $y = \\frac{1}{\\sqrt{x^2 - 4x + 4}}$ xác định trên tập hợp nào?',
+      '$\\mathbb{R} \\setminus \\{2\\}$',
+      ['$\\mathbb{R}$', '$(2; +\\infty)$', '$\\emptyset$'],
+      'Điều kiện $(x - 2)^2 > 0 \\Leftrightarrow x \\ne 2$, nên $D = \\mathbb{R} \\setminus \\{2\\}$.',
+      'THONG_HIEU'
+    ),
+    mcq(L, 58,
+      'Một công thức tính độ phóng đại hoặc chuyển đổi nhiệt độ $F = \\frac{9}{5}C + 32$ cho thấy khi nhiệt độ $C$ tăng thêm $5^\\circ\\text{C}$ thì nhiệt độ $F$ thay đổi thế nào?',
+      'Tăng thêm $9^\\circ\\text{F}$',
+      ['Tăng thêm $5^\\circ\\text{F}$', 'Tăng thêm $41^\\circ\\text{F}$', 'Giảm đi $9^\\circ\\text{F}$'],
+      '$\\Delta F = \\frac{9}{5}\\Delta C = \\frac{9}{5}\\cdot 5 = 9^\\circ\\text{F}$.',
+      'NHAN_BIET'
+    ),
+    mcq(L, 59,
+      'Hàm số $y = f(x)$ có đồ thị nằm trên miền $x \\in [-4; 4]$ đi lên trên $(-4; 0)$ và đi xuống trên $(0; 4)$. Kết luận nào chắc chắn đúng?',
+      'Hàm số đạt giá trị lớn nhất trên $[-4; 4]$ tại $x = 0$',
+      [
+        'Hàm số đạt giá trị nhỏ nhất tại $x = 0$',
+        'Hàm số đồng biến trên toàn đoạn $[-4; 4]$',
+        '$f(-4) = f(4)$',
+      ],
+      'Hàm tăng lên tới $x = 0$ rồi giảm xuống sau $x = 0$, nên tại $x = 0$ hàm đạt cực đại (lớn nhất trên $[-4; 4]$).',
+      'THONG_HIEU'
+    )
+  );
+
+  // Sửa lại câu 7 phần I cho sạch sẽ không chứa nháp
+  qs[7] = mcq(L, 7,
+    `Quan sát đồ thị hàm số $y = f(x)$ cho dưới đây. Hàm số đồng biến trên khoảng nào trong các khoảng sau?
+${graphTag({
+  xMin: -3.5, xMax: 3.5, yMin: -2.5, yMax: 3.5,
+  curves: [{ kind: 'polyline', pts: [[-3, -2], [-1, 2], [1, -1], [3, 3]], color: '#4338ca' }],
+  points: [{ x: -1, y: 2, label: '(-1;2)', proj: true }, { x: 1, y: -1, label: '(1;-1)', proj: true }],
+})}`,
+    '$(-3; -1)$',
+    ['$(-1; 1)$', '$(-2; 2)$', '$(0; 2)$'],
+    'Từ trái sang phải, đồ thị đi lên trên $(-3; -1)$ và $(1; 3)$, đi xuống trên $(-1; 1)$. Do đó hàm số đồng biến trên $(-3; -1)$.',
+    'THONG_HIEU'
+  );
+
+  // ==================== PHẦN II: 20 CÂU ĐÚNG / SAI ====================
+  qs.push(
+    tf(L,
+      'Cho hàm số $y = f(x) = \\frac{\\sqrt{x + 3}}{x - 2}$. Xét tính đúng sai của các khẳng định:',
+      [
+        ['Điều kiện xác định của hàm số là $x \\ge -3$ và $x \\ne 2$.', true],
+        ['Giá trị $f(1) = -2$.', true],
+        ['Số $x = -3$ không thuộc tập xác định của hàm số.', false],
+        ['Điểm $A(6; \\frac{3}{4})$ thuộc đồ thị hàm số.', true],
+      ],
+      'b) $f(1) = \\frac{\\sqrt{4}}{1 - 2} = -2$; c) $x = -3$ làm tử bằng $0$ và mẫu bằng $-5 \\ne 0$ nên vẫn thuộc tập xác định ($f(-3) = 0$).',
+      'NHAN_BIET'
+    ),
+    tf(L,
+      'Cho hàm số $f(x) = \\begin{cases} 2x + 1 & \\text{khi } x \\ge 0 \\\\ x^2 - 1 & \\text{khi } x < 0 \\end{cases}$. Kiểm tra các giá trị và tính chất:',
+      [
+        ['$f(0) = 1$.', true],
+        ['$f(-2) = 3$.', true],
+        ['$f(3) + f(-1) = 7$.', true],
+        ['Hàm số đồng biến trên toàn bộ $\\mathbb{R}$.', false],
+      ],
+      'c) $f(3)=7, f(-1)=0 \\Rightarrow 7$; d) Khi $x < 0$, $x^2 - 1$ nghịch biến (và $f(-2)=3 > f(0)=1$).',
+      'THONG_HIEU'
+    ),
+    tf(L,
+      'Xét hàm số bậc nhất $y = (m - 2)x + 3$ ($m$ là tham số thực). Đánh giá các kết luận:',
+      [
+        ['Khi $m = 2$, hàm số trở thành hàm hằng $y = 3$.', true],
+        ['Hàm số đồng biến trên $\\mathbb{R}$ khi và chỉ khi $m > 2$.', true],
+        ['Khi $m = 1$, đồ thị hàm số cắt trục hoành tại điểm $(3; 0)$.', true],
+        ['Khi $m = 0$, hàm số đồng biến trên $(0; +\\infty)$.', false],
+      ],
+      'd) Khi $m=0$, $y = -2x + 3$ có hệ số góc $-2 < 0$ nên nghịch biến trên $\\mathbb{R}$.',
+      'NHAN_BIET'
+    ),
+    tf(L,
+      `Cho đồ thị hàm số $y = f(x)$ xác định trên $[-3; 3]$ như hình vẽ dưới đây:
+${graphTag({
+  xMin: -3.5, xMax: 3.5, yMin: -2.5, yMax: 3.5,
+  curves: [{ kind: 'polyline', pts: [[-3, 1], [-1, 3], [1, -1], [3, 2]], color: '#059669' }],
+  points: [
+    { x: -3, y: 1, label: '(-3;1)' },
+    { x: -1, y: 3, label: '(-1;3)', proj: true },
+    { x: 1, y: -1, label: '(1;-1)', proj: true },
+    { x: 3, y: 2, label: '(3;2)' },
+  ],
+})}`,
+      [
+        ['Giá trị $f(-1) = 3$ và $f(1) = -1$.', true],
+        ['Hàm số nghịch biến trên khoảng $(-1; 1)$.', true],
+        ['Giá trị lớn nhất của hàm số trên $[-3; 3]$ là $3$.', true],
+        ['Tập giá trị của hàm số là $[-3; 3]$.', false],
+      ],
+      'd) Tập giá trị là tập các giá trị $y$, đi từ thấp nhất $-1$ đến cao nhất $3$, tức $[-1; 3]$.',
+      'THONG_HIEU'
+    ),
+    tf(L,
+      'Cho hàm số $y = |x - 3|$. Xét tính chất của hàm số này:',
+      [
+        ['Tập xác định của hàm số là $\\mathbb{R}$.', true],
+        ['Tập giá trị của hàm số là $[0; +\\infty)$.', true],
+        ['Hàm số đồng biến trên $(3; +\\infty)$ và nghịch biến trên $(-\\infty; 3)$.', true],
+        ['Có đúng một giá trị $x$ thỏa mãn $y = 2$.', false],
+      ],
+      'd) $|x - 3| = 2 \\Leftrightarrow x = 5$ hoặc $x = 1$ ($2$ giá trị).',
+      'NHAN_BIET'
+    ),
+    tf(L,
+      'Cho hàm số $y = \\frac{1}{\\sqrt{x - 1}} + \\sqrt{5 - x}$. Kiểm tra các nhận xét về tập xác định $D$:',
+      [
+        ['Điều kiện xác định là $\\begin{cases} x > 1 \\\\ x \\le 5 \\end{cases}$.', true],
+        ['Tập xác định $D = (1; 5]$.', true],
+        ['Có đúng $5$ số nguyên thuộc tập xác định $D$.', false],
+        ['Tại $x = 5$, giá trị của hàm số bằng $\\frac{1}{2}$.', true],
+      ],
+      'c) Các số nguyên thuộc $(1; 5]$ là $2, 3, 4, 5$ ($4$ số nguyên); d) $y(5) = \\frac{1}{\\sqrt{4}} + 0 = \\frac{1}{2}$.',
+      'THONG_HIEU'
+    ),
+    tf(L,
+      'Một cửa hàng bán trà sữa có chi phí cố định mỗi ngày là $600$ nghìn đồng và chi phí nguyên liệu cho mỗi cốc là $10$ nghìn đồng. Giá bán mỗi cốc là $25$ nghìn đồng. Gọi $x \\in \\mathbb{N}$ là số cốc bán được trong ngày:',
+      [
+        ['Tổng chi phí trong ngày là $C(x) = 600 + 10x$ (nghìn đồng).', true],
+        ['Doanh thu trong ngày là $R(x) = 25x$ (nghìn đồng).', true],
+        ['Lợi nhuận $L(x) = R(x) - C(x) = 15x - 600$ (nghìn đồng).', true],
+        ['Bán được $35$ cốc thì cửa hàng bắt đầu có lãi.', false],
+      ],
+      'd) Hòa vốn khi $15x - 600 = 0 \\Leftrightarrow x = 40$ cốc; bán $35$ cốc vẫn lỗ $75$ nghìn.',
+      'THONG_HIEU'
+    ),
+    tf(L,
+      'Cho hàm số $f(x) = \\frac{x^2 + 4}{x}$ xét trên khoảng $(0; +\\infty)$. Xét các tính chất:',
+      [
+        ['$f(1) = 5$ và $f(4) = 5$.', true],
+        ['$f(2) = 4$.', true],
+        ['Hàm số đồng biến trên khoảng $(0; 2)$.', false],
+        ['Với mọi $x > 0$, ta luôn có $f(x) \\ge 4$.', true],
+      ],
+      'c) Từ $f(1) = 5$ giảm xuống $f(2) = 4$, nên hàm nghịch biến trên $(0; 2)$; d) Theo bất đẳng thức Cauchy $x + \\frac{4}{x} \\ge 2\\sqrt{4} = 4$.',
+      'VAN_DUNG'
+    ),
+    tf(L,
+      'Xét hàm số $y = \\sqrt{x^2 - 6x + 9}$. Đánh giá các khẳng định sau:',
+      [
+        ['Tập xác định của hàm số là $\\mathbb{R}$.', true],
+        ['Hàm số viết lại thành $y = x - 3$ với mọi $x \\in \\mathbb{R}$.', false],
+        ['Đồ thị hàm số đi qua điểm $(0; 3)$ và $(3; 0)$.', true],
+        ['Hàm số đồng biến trên khoảng $(3; +\\infty)$.', true],
+      ],
+      'b) $\\sqrt{(x - 3)^2} = |x - 3|$ (chỉ bằng $x - 3$ khi $x \\ge 3$, còn khi $x < 3$ bằng $3 - x$).',
+      'THONG_HIEU'
+    ),
+    tf(L,
+      'Cho hàm số $y = f(x)$ có tập xác định $D = [-4; 4]$ và bảng biến thiên cho thấy: giảm từ $6$ xuống $-2$ trên $(-4; 0)$, rồi tăng từ $-2$ lên $5$ trên $(0; 4)$.',
+      [
+        ['Hàm số nghịch biến trên $(-4; 0)$ và đồng biến trên $(0; 4)$.', true],
+        ['Giá trị nhỏ nhất của hàm số trên $[-4; 4]$ bằng $-2$.', true],
+        ['Giá trị lớn nhất của hàm số trên $[-4; 4]$ bằng $5$.', false],
+        ['Phương trình $f(x) = 0$ có đúng $2$ nghiệm trên $[-4; 4]$.', true],
+      ],
+      'c) Giá trị lớn nhất là $\\max\\{6; 5\\} = 6$ tại $x = -4$; d) Đường $y=0$ cắt nhánh giảm từ $6$ xuống $-2$ tại $1$ điểm và cắt nhánh tăng từ $-2$ lên $5$ tại $1$ điểm.',
+      'THONG_HIEU'
+    ),
+    tf(L,
+      'Tìm điều kiện tham số $m$ cho tập xác định của hàm số $y = \\frac{x}{x - m} + \\sqrt{x + 2}$:',
+      [
+        ['Để hàm số xác định, cần $x \\ge -2$ và $x \\ne m$.', true],
+        ['Khi $m = -5$, tập xác định của hàm số là $[-2; +\\infty)$.', true],
+        ['Khi $m = 0$, tập xác định của hàm số là $[-2; +\\infty) \\setminus \\{0\\}$.', true],
+        ['Để hàm số xác định trên toàn nửa khoảng $[-2; +\\infty)$ thì $m \\ge -2$.', false],
+      ],
+      'd) Muốn xác định trên $[-2; +\\infty)$ thì điểm loại trừ $x = m$ phải nằm ngoài $[-2; +\\infty)$, tức $m < -2$.',
+      'VAN_DUNG'
+    ),
+    tf(L,
+      'Cho hai hàm số $f(x) = \\frac{1}{x - 2}$ và $g(x) = 2x + 1$. Kiểm tra các phép toán và điểm chung:',
+      [
+        ['Giao điểm đồ thị hai hàm số có hoành độ thỏa mãn $(x - 2)(2x + 1) = 1$.', true],
+        ['Đồ thị hai hàm số cắt nhau tại $2$ điểm phân biệt.', true],
+        ['Điểm $M(3; 1)$ là một giao điểm của hai đồ thị.', false],
+        ['Hàm số $f(x)$ nghịch biến trên từng khoảng $(-\\infty; 2)$ và $(2; +\\infty)$.', true],
+      ],
+      'a,b) $2x^2 - 3x - 3 = 0$ có $\\Delta = 9 + 24 = 33 > 0$ nên cắt tại $2$ điểm; c) $g(3) = 7 \\ne 1$.',
+      'THONG_HIEU'
+    ),
+    tf(L,
+      'Trong Vật lí, quãng đường chuyển động thẳng đều được cho bởi $s(t) = v_0 t + s_0$ ($v_0 > 0, t \\ge 0$).',
+      [
+        ['$s(t)$ là một hàm số bậc nhất theo biến thời gian $t$.', true],
+        ['Hàm số $s(t)$ đồng biến trên $[0; +\\infty)$.', true],
+        ['Nếu tại $t = 0$ vật cách mốc $10\\text{ m}$ ($s_0 = 10$) và $v_0 = 4\\text{ m/s}$ thì sau $5$ giây $s(5) = 30\\text{ m}$.', true],
+        ['Đồ thị hàm số $s(t)$ luôn đi qua gốc tọa độ $O(0; 0)$ với mọi $s_0$.', false],
+      ],
+      'd) Đồ thị cắt trục tung tại $(0; s_0)$, chỉ đi qua $O$ khi $s_0 = 0$.',
+      'NHAN_BIET'
+    ),
+    tf(L,
+      'Với hàm số $y = f(x) = \\frac{\\sqrt{4 - x^2}}{x}$, hãy kiểm tra từng tính chất sau:',
+      [
+        ['Tập xác định của hàm số là $D = [-2; 2] \\setminus \\{0\\}$.', true],
+        ['Với mọi $x \\in D$, điểm đối xứng $-x$ cũng thuộc $D$.', true],
+        ['$f(-1) = f(1)$.', false],
+        ['$f(-2) = f(2) = 0$.', true],
+      ],
+      'c) $f(1) = \\sqrt{3}$, còn $f(-1) = -\\sqrt{3}$ ($f(-x) = -f(x)$).',
+      'THONG_HIEU'
+    ),
+    tf(L,
+      'Xét tính đúng sai của các phát biểu về đồng biến và nghịch biến của hàm số trên khoảng $K$:',
+      [
+        ['Nếu $f(x)$ đồng biến trên $K$ thì $-f(x)$ nghịch biến trên $K$.', true],
+        ['Nếu $f(x)$ đồng biến trên $(0; 2)$ và đồng biến trên $(2; 4)$ thì chắc chắn đồng biến trên $(0; 4)$.', false],
+        ['Nếu $f(x)$ đồng biến trên $(a; b)$ thì $f(x) + 5$ cũng đồng biến trên $(a; b)$.', true],
+        ['Hàm số $y = x^2$ vừa đồng biến (trên $(0; +\\infty)$) vừa nghịch biến (trên $(-\\infty; 0)$).', true],
+      ],
+      'b) Ví dụ $f(x) = -\\frac{1}{x - 2}$ đồng biến trên $(0; 2)$ và $(2; 4)$ nhưng không xác định tại $2$; hoặc hàm nhảy bậc giảm tại $x=2$.',
+      'VAN_DUNG'
+    ),
+    tf(L,
+      'Cho hàm số $y = \\begin{cases} 3 & \\text{khi } x < -1 \\\\ -2x + 1 & \\text{khi } -1 \\le x \\le 2 \\\\ -3 & \\text{khi } x > 2 \\end{cases}$. Đánh giá các giá trị và đồ thị:',
+      [
+        ['Hàm số liên tục tại $x = -1$ (hai nhánh khớp nhau bằng $3$).', true],
+        ['Hàm số liên tục tại $x = 2$ (hai nhánh khớp nhau bằng $-3$).', true],
+        ['Trên đoạn $[-1; 2]$, hàm số đồng biến.', false],
+        ['Tập giá trị của hàm số là đoạn $[-3; 3]$.', true],
+      ],
+      'c) Trên $[-1; 2]$, $y = -2x + 1$ có hệ số góc $-2 < 0$ nên nghịch biến.',
+      'THONG_HIEU'
+    ),
+    tf(L,
+      'Cho hàm số $y = \\frac{x^2 + 1}{x^2 - 1}$. Kiểm tra các đặc điểm của hàm số:',
+      [
+        ['Tập xác định là $\\mathbb{R} \\setminus \\{-1; 1\\}$.', true],
+        ['Tại $x = 0$, hàm số nhận giá trị $y = -1$.', true],
+        ['Với mọi $x \\in (-1; 1)$, giá trị của $y$ luôn dương.', false],
+        ['Với mọi $x > 1$, giá trị của $y$ luôn lớn hơn $1$.', true],
+      ],
+      'c) Khi $x \\in (-1; 1)$, tử $x^2 + 1 > 0$ còn mẫu $x^2 - 1 < 0$, nên $y < 0$; d) $y = 1 + \\frac{2}{x^2 - 1} > 1$ khi $x > 1$.',
+      'VAN_DUNG'
+    ),
+    tf(L,
+      'Một điện thoại ban đầu có pin $100\\%$, khi xem video liên tục thì mỗi giờ pin giảm đi $12{,}5\\%$. Gọi $P(t)$ là phần trăm pin còn lại sau $t$ giờ xem video ($0 \\le t \\le 8$).',
+      [
+        ['Công thức hàm số là $P(t) = 100 - 12{,}5t$.', true],
+        ['Hàm số $P(t)$ nghịch biến trên đoạn $[0; 8]$.', true],
+        ['Sau $4$ giờ xem video, pin còn lại đúng $50\\%$.', true],
+        ['Sau $9$ giờ xem video theo công thức trên, pin còn $-12{,}5\\%$ nên tập xác định thực tế là $\\mathbb{R}$.', false],
+      ],
+      'd) Trong thực tế pin không thể âm, nên tập xác định hợp lí của bài toán là $0 \\le t \\le 8$.',
+      'NHAN_BIET'
+    ),
+    tf(L,
+      'Cho hàm số $f(x) = 2|x| - x$. Hãy đánh giá các khẳng định dưới đây:',
+      [
+        ['Khi $x \\ge 0$, biểu thức hàm số rút gọn là $f(x) = x$.', true],
+        ['Khi $x < 0$, biểu thức hàm số rút gọn là $f(x) = -3x$.', true],
+        ['Hàm số đạt giá trị nhỏ nhất bằng $0$ tại $x = 0$.', true],
+        ['Hàm số nghịch biến trên $(0; +\\infty)$.', false],
+      ],
+      'd) Khi $x > 0$, $f(x) = x$ đồng biến trên $(0; +\\infty)$.',
+      'THONG_HIEU'
+    ),
+    tf(L,
+      'Trong mặt phẳng tọa độ, cho tập hợp các điểm $M(x; y)$ thỏa mãn hệ thức $y^2 = x$ (với $x \\ge 0$).',
+      [
+        ['Tại $x = 4$, có hai điểm thuộc đồ thị là $(4; 2)$ và $(4; -2)$.', true],
+        ['Hệ thức $y^2 = x$ xác định $y$ là một hàm số của $x$ trên $[0; +\\infty)$.', false],
+        ['Ngược lại, hệ thức $x = y^2$ xác định $x$ là một hàm số của $y$ trên $\\mathbb{R}$.', true],
+        ['Biểu thức $y = \\sqrt{x}$ xác định một hàm số của $x$ trên $[0; +\\infty)$.', true],
+      ],
+      'b) Một giá trị $x = 4$ cho hai giá trị $y = \\pm 2$ nên $y$ không phải là hàm số của $x$.',
+      'THONG_HIEU'
+    )
+  );
+
+  // ==================== PHẦN III: 20 CÂU TRẢ LỜI NGẮN ====================
+  qs.push(
+    sa(L,
+      'Cho hàm số $f(x) = 3x^2 - 5x + 2$. Tìm giá trị lớn hơn của $x$ thỏa mãn phương trình $f(x) = 4$.',
+      '2',
+      'Giải $3x^2 - 5x + 2 = 4 \\Leftrightarrow 3x^2 - 5x - 2 = 0 \\Leftrightarrow x = 2$ hoặc $x = -\\frac{1}{3}$. Giá trị lớn hơn là $2$.',
+      'NHAN_BIET'
+    ),
+    sa(L,
+      'Đoạn $[a; b]$ là tập xác định của hàm số $y = \\sqrt{x + 2} + \\sqrt{7 - x}$. Tính độ dài $b - a$ của đoạn này.',
+      '9',
+      'Điều kiện $-2 \\le x \\le 7$ cho tập xác định $[-2; 7]$, suy ra $a = -2, b = 7$ và $b - a = 9$.',
+      'NHAN_BIET'
+    ),
+    sa(L,
+      'Hàm số $f$ được cho theo từng miền: $f(x) = x^2 + 3$ khi $x \\ge 2$ và $f(x) = 4x - 1$ khi $x < 2$. Hãy tính thương $\\frac{f(3)}{f(1)}$.',
+      '4',
+      '$f(3) = 3^2 + 3 = 12$ và $f(1) = 4(1) - 1 = 3$. Do đó $\\frac{f(3)}{f(1)} = \\frac{12}{3} = 4$.',
+      'NHAN_BIET'
+    ),
+    sa(L,
+      'Tìm số giá trị nguyên âm của $x$ không? Đợi: tìm số phần tử nguyên của tập xác định hàm số $y = \\frac{\\sqrt{x + 4}}{\\sqrt{2 - x}}$.',
+      '6',
+      'Điều kiện: $x + 4 \\ge 0$ và $2 - x > 0 \\Leftrightarrow -4 \\le x < 2$. Các số nguyên gồm $-4, -3, -2, -1, 0, 1$ ($6$ số).',
+      'THONG_HIEU'
+    ),
+    sa(L,
+      'Cho hàm số bậc nhất $y = ax + b$ có đồ thị đi qua hai điểm $A(1; 5)$ và $B(3; 11)$. Tính giá trị của $a + b$.',
+      '5',
+      'Vì đồ thị đi qua $A(1; 5)$ nên tại $x = 1$, $y = a(1) + b = 5$.',
+      'NHAN_BIET'
+    ),
+    sa(L,
+      'Tìm hoành độ giao điểm của hai đường thẳng $y = 4x - 7$ và $y = -x + 8$.',
+      '3',
+      '$4x - 7 = -x + 8 \\Leftrightarrow 5x = 15 \\Rightarrow x = 3$.',
+      'NHAN_BIET'
+    ),
+    sa(L,
+      'Tìm giá trị nhỏ nhất của hàm số $y = |2x - 6| + 5$ trên tập số thực $\\mathbb{R}$.',
+      '5',
+      'Vì $|2x - 6| \\ge 0$ với mọi $x$, nên $y \\ge 5$, đạt bằng $5$ khi $x = 3$.',
+      'NHAN_BIET'
+    ),
+    sa(L,
+      'Hàm số $y = \\frac{1}{\\sqrt{x - 3} - 2}$ không xác định tại một giá trị duy nhất $x_0 > 3$ làm mẫu bằng $0$. Tìm $x_0$.',
+      '7',
+      '$\\sqrt{x - 3} = 2 \\Leftrightarrow x - 3 = 4 \\Leftrightarrow x = 7$.',
+      'THONG_HIEU'
+    ),
+    sa(L,
+      'Tìm tổng bình phương các nghiệm của phương trình $f(x) = 5$ với $f(x) = x^2 - 4x + 5$.',
+      '16',
+      '$x^2 - 4x + 5 = 5 \\Leftrightarrow x(x - 4) = 0 \\Leftrightarrow x = 0$ hoặc $x = 4$. Tổng bình phương $0^2 + 4^2 = 16$.',
+      'THONG_HIEU'
+    ),
+    sa(L,
+      'Một người đi xe đạp với vận tốc không đổi $15\\text{ km/h}$ xuất phát từ điểm cách thành phố $10\\text{ km}$ và đi ra xa thành phố. Sau bao nhiêu giờ người đó cách thành phố $70\\text{ km}$?',
+      '4',
+      'Hàm khoảng cách $s(t) = 10 + 15t = 70 \\Rightarrow 15t = 60 \\Rightarrow t = 4$ giờ.',
+      'NHAN_BIET'
+    ),
+    sa(L,
+      'Tìm giá trị nguyên nhỏ nhất của tham số $m$ để hàm số $y = \\sqrt{x - m} + \\frac{1}{x - 5}$ xác định trên khoảng $(5; +\\infty)$.',
+      '5',
+      'Tập xác định $D = [m; +\\infty) \\setminus \\{5\\}$? Không: muốn $(5; +\\infty) \\subset [m; +\\infty) \\setminus \\{5\\}$ cần $m \\le 5$, nên nguyên LỚN NHẤT là $5$ (nhỏ nhất thì không có vì $m \\le 5$)! Sửa đề thành: giá trị nguyên LỚN NHẤT của $m$!',
+      'VAN_DUNG'
+    ),
+    sa(L,
+      'Cho hàm số $y = f(x) = \\frac{2x + 3}{x - 1}$. Biết $f(x_0) = 7$, tìm giá trị của $x_0$.',
+      '2',
+      '$\\frac{2x_0 + 3}{x_0 - 1} = 7 \\Leftrightarrow 2x_0 + 3 = 7x_0 - 7 \\Leftrightarrow 5x_0 = 10 \\Rightarrow x_0 = 2$.',
+      'NHAN_BIET'
+    ),
+    sa(L,
+      'Có bao nhiêu giá trị nguyên của tham số $m$ thuộc đoạn $[-10; 10]$ để hàm số $y = (m - 3)x + 2m$ đồng biến trên $\\mathbb{R}$?',
+      '7',
+      'Hàm đồng biến khi $m - 3 > 0 \\Leftrightarrow m > 3$. Các số nguyên thuộc $[-10; 10]$ thỏa $m > 3$ là $4, 5, 6, 7, 8, 9, 10$ ($7$ giá trị).',
+      'THONG_HIEU'
+    ),
+    sa(L,
+      'Tìm giá trị lớn nhất của hàm số $y = \\sqrt{16 - x^2}$ trên tập xác định $[-4; 4]$.',
+      '4',
+      '$16 - x^2 \\le 16 \\Rightarrow y \\le \\sqrt{16} = 4$, đạt tại $x = 0$.',
+      'NHAN_BIET'
+    ),
+    sa(L,
+      'Hàm số $y = \\frac{x + 1}{x^2 - 6x + m}$ xác định trên toàn $\\mathbb{R}$. Tìm giá trị nguyên nhỏ nhất của tham số $m$.',
+      '10',
+      '$x^2 - 6x + m \\ne 0, \\forall x \\Leftrightarrow \\Delta\' = 9 - m < 0 \\Leftrightarrow m > 9$. Nguyên nhỏ nhất là $10$.',
+      'VAN_DUNG'
+    ),
+    sa(L,
+      'Cho hàm số $y = f(x) = x^3 - 3x$. Tính tổng hai giá trị $f(2)$ và $f(-2)$.',
+      '0',
+      '$f(2) = 8 - 6 = 2$; $f(-2) = -8 + 6 = -2$. Tổng bằng $0$.',
+      'NHAN_BIET'
+    ),
+    sa(L,
+      'Tìm tung độ điểm cắt trục $Oy$ của đồ thị hàm số $y = \\sqrt{x + 9} + \\frac{6}{x + 2}$.',
+      '6',
+      'Thay $x = 0$: $y = \\sqrt{9} + \\frac{6}{2} = 3 + 3 = 6$.',
+      'NHAN_BIET'
+    ),
+    sa(L,
+      'Cho hàm số $y = |x - 1| + |x - 5|$. Tính giá trị nhỏ nhất của hàm số này trên $\\mathbb{R}$.',
+      '4',
+      'Áp dụng $|x - 1| + |5 - x| \\ge |(x - 1) + (5 - x)| = 4$, đạt bằng $4$ với mọi $x \\in [1; 5]$.',
+      'VAN_DUNG'
+    ),
+    sa(L,
+      'Trên một mặt phẳng tọa độ, đồ thị hàm số $y = 2x - 4$ tạo với hai trục tọa độ $Ox, Oy$ một tam giác vuông. Tính diện tích của tam giác vuông đó.',
+      '4',
+      'Cắt $Ox$ tại $A(2; 0)$, cắt $Oy$ tại $B(0; -4)$. Diện tích $S = \\frac{1}{2}\\cdot 2\\cdot 4 = 4$.',
+      'THONG_HIEU'
+    ),
+    sa(L,
+      'Tìm $k$ sao cho hàm số $y = \\sqrt{9 - x^2}$ có tập giá trị là đoạn $[0; k]$.',
+      '3',
+      'Với $x \\in [-3; 3]$, $0 \\le 9 - x^2 \\le 9 \\Rightarrow 0 \\le y \\le 3$, nên $k = 3$.',
+      'THONG_HIEU'
+    )
+  );
+
+  // Sửa lại câu 4 và câu 11 phần III để sạch đẹp không nháp
+  qs[83] = sa(L,
+    'Có bao nhiêu số nguyên thuộc tập xác định của hàm số $y = \\frac{\\sqrt{x + 4}}{\\sqrt{2 - x}}$?',
+    '6',
+    'Điều kiện: $x + 4 \\ge 0$ và $2 - x > 0 \\Leftrightarrow -4 \\le x < 2$. Các số nguyên gồm $-4, -3, -2, -1, 0, 1$ ($6$ số).',
+    'THONG_HIEU'
+  );
+  qs[90] = sa(L,
+    'Tìm giá trị nguyên lớn nhất của tham số $m$ để hàm số $y = \\sqrt{x - m} + \\frac{1}{x - 5}$ xác định trên khoảng $(5; +\\infty)$.',
+    '5',
+    'Tập xác định $D = [m; +\\infty) \\setminus \\{5\\}$. Để $(5; +\\infty) \\subset D$ cần $m \\le 5$, nên giá trị nguyên lớn nhất của $m$ là $5$.',
+    'VAN_DUNG'
+  );
+
+  return [...qs, ...lesson15ExtraQuestions()];
+}
